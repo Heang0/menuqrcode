@@ -468,9 +468,28 @@ router.get('/public-store/:storeId', categoryLimiter, async (req, res) => {
             isActive: true
         })
         .select('name order')
-        .sort('order name');
+        .sort('order name')
+        .lean();
         
-        res.json(categories);
+        // Find categories that have at least one active product in this store
+        const Product = require('../models/Product');
+        const categoriesWithProducts = await Product.distinct('category', {
+            store: req.params.storeId,
+            isAvailable: true
+        });
+
+        const categoryIdsWithProducts = new Set(
+            categoriesWithProducts
+                .filter(id => id != null)
+                .map(id => id.toString())
+        );
+
+        // Only return active categories that have products
+        const activeCategories = categories.filter(cat => 
+            categoryIdsWithProducts.has(cat._id.toString())
+        );
+        
+        res.json(activeCategories);
     } catch (error) {
         console.error('Error fetching public store categories:', error);
         res.status(500).json({ message: 'Server error while fetching categories' });
@@ -495,10 +514,26 @@ router.get('/store/slug/:slug', categoryLimiter, async (req, res) => {
             store: store._id
         })
         .select('name order _id isActive')
-        .sort('order name');
+        .sort('order name')
+        .lean();
 
-        // Only return active categories
-        const activeCategories = allCategories.filter(cat => cat.isActive !== false);
+        // Find categories that have at least one active product in this store
+        const Product = require('../models/Product');
+        const categoriesWithProducts = await Product.distinct('category', {
+            store: store._id,
+            isAvailable: true
+        });
+
+        const categoryIdsWithProducts = new Set(
+            categoriesWithProducts
+                .filter(id => id != null)
+                .map(id => id.toString())
+        );
+
+        // Only return active categories that have products
+        const activeCategories = allCategories.filter(cat => 
+            cat.isActive !== false && categoryIdsWithProducts.has(cat._id.toString())
+        );
         
         res.json(activeCategories);
     } catch (error) {

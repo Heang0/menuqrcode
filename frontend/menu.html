@@ -5,311 +5,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; object-src 'none';">
     <title id="menuTitle">Menu Page</title>
-    <!-- Font Awesome for social media icons and view toggles -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- Custom CSS (compiled from style.css by Tailwind) -->
-    <link rel="stylesheet" href="/css/dist.css">
-    <!-- Google Fonts for Kantumruy Pro (Khmer) and Inter (English) -->
+    <!-- CDN & Cloudinary Preconnect for Instant Image & Font Delivery -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+    <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Compiled Tailwind CSS -->
+    <link rel="stylesheet" href="/css/dist.css">
+    <!-- Google Fonts: Plus Jakarta Sans for English/numbers, Kantumruy Pro for Khmer -->
     <link rel="icon" href="/public/img/favicon.ico" type="image/x-icon">
-    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
 <style>
-    
-/* Wallpaper Background Styles */
+/* ==========================================================================
+   Clean, Premium Modern Design System for Digital Menu
+   ========================================================================== */
+
+:root {
+    --primary: #ea580c;
+    --primary-hover: #c2410c;
+    --primary-light: #fff7ed;
+    --primary-glow: rgba(234, 88, 12, 0.18);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --text-subtle: #94a3b8;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --surface-border: #e2e8f0;
+    --radius-card: 16px;
+    --shadow-soft: 0 2px 10px -2px rgba(15, 23, 42, 0.05), 0 1px 3px -1px rgba(15, 23, 42, 0.03);
+    --shadow-hover: 0 12px 28px -4px rgba(15, 23, 42, 0.08), 0 4px 8px -2px rgba(15, 23, 42, 0.03);
+}
+
+/* Typography Hierarchy */
+body {
+    font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-main);
+    background-color: var(--surface-alt);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Wallpaper Background Support */
 body.wallpaper-background {
     background-size: cover !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
     background-attachment: fixed !important;
     position: relative;
-    min-height: 100vh;
 }
 
-/* .wallpaper-overlay {
+.wallpaper-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: transparent; 
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(4px);
     z-index: -1;
     pointer-events: none;
-} */
-
-.wallpaper-overlay {
-    display: none;
 }
 
-/* Ensure content stays above the background */
-main, header, footer, .bottom-nav {
-    position: relative;
-    z-index: 1;
-}
-
-/* Make sure body has proper styling */
-body {
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-}
-
-/* More spacing - comfortable space between cards and from edges */
-main {
-    padding: 0 !important;
-    margin: 0 !important;
-}
-
-#menuContent {
-    background-color: transparent !important;
-    border-radius: 0 !important;
-    margin: 0 !important;
-    padding: 16px !important; /* More padding from screen edges */
-}
-
-/* More product grid spacing */
-.grid.grid-cols-2 {
-    gap: 16px !important; /* More space between cards */
-    padding: 0 !important;
-    margin: 0 !important;
-}
-
-/* Enhanced product card shadow styles */
-.product-card {
-    border-radius: 8px !important;
-    margin: 0 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important; /* Enhanced shadow */
-    transition: all 0.3s ease !important;
-    border: 1px solid rgba(0, 0, 0, 0.05) !important; /* Subtle border to enhance shadow effect */
-}
-
-.product-card:hover {
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25) !important; /* Even stronger shadow on hover */
-    transform: translateY(-3px) !important; /* Slight lift effect */
-}
-
-/* Enhanced list item shadow */
-.product-list-item {
-    display: flex;
-    align-items: center;
-    padding: 1rem !important;
-    border-bottom: 2px solid white !important;
-    cursor: pointer;
-    background: rgba(255, 255, 255, 0.95) !important;
-    margin-bottom: 8px !important;
-    border-radius: 8px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important; /* Enhanced shadow */
-    transition: all 0.3s ease !important;
-    border: 1px solid rgba(0, 0, 0, 0.05) !important;
-}
-
-.product-list-item:hover {
-    background: rgba(255, 255, 255, 1) !important;
-    transform: translateY(-3px) !important; /* Slightly more lift */
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25) !important; /* Stronger shadow on hover */
-}
-/* Remove section backgrounds and padding */
-section.mb-8 {
-    margin-bottom: 0 !important;
-    background: transparent !important;
-    padding: 0 !important;
-}
-
-/* Professional Category Title - Matching Tab Colors */
-.category-title {
-    background: #ea580c !important; /* Same orange as bottom nav */
-    margin: 0 0 20px 0 !important;
-    padding: 1rem 1.5rem !important;
-    border-radius: 12px !important;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    border: 1px solid #c2410c !important; /* Darker orange border like bottom nav */
-    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.2);
-    font-size: 1.1rem !important;
-    font-weight: 700 !important;
-    color: white !important; /* White text to match bottom nav */
-    text-align: center;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-/* Enhanced Load More Button Styles - Bigger with Orange Theme */
-#loadMoreBtn {
-    background: #ea580c; /* Your main orange color */
-    border: none;
-    color: white;
-    font-weight: 600;
-    padding: 16px 32px;
-    border-radius: 10px;
-    transition: all 0.3s ease;
-    margin: 24px auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    cursor: pointer;
-    width: auto;
-    min-width: 200px;
-    font-family: 'Inter', 'Kantumruy Pro', sans-serif;
-    font-size: 16px;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
-}
-
-#loadMoreBtn:hover {
-    background: #c2410c;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.4);
-}
-
-#loadMoreBtn:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);
-}
-
-/* Main text */
-.load-more-main {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-/* Count text - BOLDER */
-.load-more-count {
-    font-size: 14px;
-    opacity: 0.95;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.98);
-}
-
-/* Loading state - MORE COMPACT */
-#loadMoreBtn.loading {
-    opacity: 0.8;
-    pointer-events: none;
-    padding: 14px 32px; /* Reduced padding to make it less tall */
-    flex-direction: row; /* Change to single line during loading */
-    gap: 8px;
-}
-
-#loadMoreBtn.loading .load-more-main,
-#loadMoreBtn.loading .load-more-count {
-    display: none; /* Hide both lines during loading */
-}
-
-#loadMoreBtn.loading::after {
-    content: 'Loading...';
-    font-size: 16px;
-    font-weight: 600;
-}
-
-/* Icon animation */
-#loadMoreBtn .load-more-main i {
-    transition: transform 0.3s ease;
-    font-size: 14px;
-}
-
-#loadMoreBtn:hover .load-more-main i {
-    transform: translateY(2px);
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    #loadMoreBtn {
-        padding: 14px 28px;
-        margin: 20px auto;
-        min-width: 180px;
-        font-size: 15px;
-    }
-    
-    .load-more-main {
-        font-size: 15px;
-        gap: 6px;
-    }
-    
-    .load-more-count {
-        font-size: 13px;
-        font-weight: 600;
-    }
-    
-    /* Loading state for mobile */
-    #loadMoreBtn.loading {
-        padding: 12px 28px;
-    }
-}
-
-@media (max-width: 480px) {
-    #loadMoreBtn {
-        padding: 12px 24px;
-        margin: 16px auto;
-        min-width: 160px;
-        font-size: 14px;
-    }
-    
-    .load-more-main {
-        font-size: 14px;
-        gap: 6px;
-    }
-    
-    .load-more-count {
-        font-size: 12px;
-        font-weight: 600;
-    }
-    
-    /* Loading state for small mobile */
-    #loadMoreBtn.loading {
-        padding: 10px 24px;
-    }
-}
-
-/* Loading state for button */
-#loadMoreBtn.loading {
-    opacity: 0.7;
-    pointer-events: none;
-}
-
-#loadMoreBtn.loading::after {
-    content: '...';
-    animation: dots 1.5s infinite;
-}
-
-/* Remove the orange border-bottom */
-.category-title {
-    border-bottom: none !important;
-}
-
-/* Make cards responsive with more spacing */
-@media (max-width: 768px) {
-    .grid.grid-cols-2 {
-        grid-template-columns: 1fr 1fr !important;
-        gap: 14px !important; /* Still good spacing on mobile */
-    }
-    
-    #menuContent {
-        padding: 14px !important; /* Comfortable padding on mobile */
-    }
-}
-
-/* Good spacing on very small screens */
-@media (max-width: 480px) {
-    .grid.grid-cols-2 {
-        gap: 12px !important;
-    }
-    
-    #menuContent {
-        padding: 12px !important;
-    }
-}
-
-/* Ensure header stays clean */
-.sticky.top-0.z-20.bg-white {
-    background: rgba(255, 255, 255, 0.98) !important;
-    backdrop-filter: blur(10px);
-}
-
-/* Custom scrollbar for category tabs */
+/* Scrollbar Utility */
 .scrollbar-hide::-webkit-scrollbar {
     display: none;
 }
@@ -318,301 +82,267 @@ section.mb-8 {
     scrollbar-width: none;
 }
 
-/* Product card image aspect ratio - square */
-.product-image-container {
-    position: relative;
-    width: 100%;
-    padding-top: 100%; /* Square aspect ratio */
-    overflow: hidden;
-    border-radius: 0.5rem; /* rounded-lg */
-}
-.product-image {
-    position: absolute;
+/* ==========================================================================
+   Header & Sticky Navigation
+   ========================================================================== */
+
+.sticky-header-wrapper {
+    position: sticky;
     top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 1px 4px 0 rgba(15, 23, 42, 0.03);
+    transition: background 0.3s ease;
 }
 
-/* OVERRIDE: Complete list item styling with white background and spacing */
-.product-list-item {
+.store-header {
+    padding: 0.75rem 1rem;
     display: flex;
     align-items: center;
-    padding: 1rem !important; /* Add padding around each list item */
-    border-bottom: 2px solid white !important;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#storeHeaderInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.9) !important; /* White background for list items */
-    margin-bottom: 8px !important; /* Space between list items */
-    border-radius: 8px !important; /* Rounded corners */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important; /* Subtle shadow */
+    user-select: none;
+    transition: opacity 0.2s ease;
 }
 
-.product-list-item:last-child {
-    border-bottom: 2px solid white !important;
-    margin-bottom: 0 !important;
+#storeHeaderInfo:hover {
+    opacity: 0.85;
 }
 
-/* Add hover effect */
-.product-list-item:hover {
-    background: rgba(255, 255, 255, 1) !important;
-    transform: translateY(-2px) !important;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
-    transition: all 0.3s ease !important;
-}
-.product-list-item .list-image-container {
-    position: relative;
-    width: 60px;
-    height: 60px;
-    flex-shrink: 0;
-    overflow: hidden;
-    border-radius: 0.5rem;
-    margin-right: 1rem;
-    border: 2px solid white !important;
-    background: white !important;
-}
-.product-list-item .list-image {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+#storeLogo {
+    height: 2.75rem;
+    width: 2.75rem;
     object-fit: cover;
-}
-.product-list-item .list-content {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-.product-list-item .list-content h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #1f2937 !important;
-    margin-bottom: 0.25rem;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
-}
-
-.product-list-item .list-content p {
-    font-size: 0.75rem;
-    color: #4b5563 !important;
-    line-height: 1.3;
-    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6) !important;
-}
-
-.product-list-item .list-price {
-    flex-shrink: 0;
-    margin-left: 1rem;
-    font-size: 1rem;
-    font-weight: 700;
-    color: #ea580c !important;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
-}
-
-/* New rule to ensure product descriptions are bold in both grid and list views */
-.product-card-description, /* Changed this to target the new class */
-.product-list-item p {
-    font-weight: 700 !important;
-}
-
-/* Increase font size for store description in modal */
-#modalStoreDescription {
-    font-size: 1.1rem !important; /* Increased from text-sm to larger size */
-     font-weight: bold;
-    line-height: 1.5;
-    color: #4b5563; /* Slightly darker gray for better readability */
-    margin-bottom: 1.5rem;
-}
-
-/* Modal styling */
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    z-index: 50;
-    backdrop-filter: blur(4px);
-}
-.modal-content-wrapper {
-    background-color: white;
-    border-radius: 0.75rem; /* rounded-xl */
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    width: 100%;
-    max-width: 400px;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-    padding: 1.5rem;
-}
-.modal-close-btn {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    background-color: rgba(0, 0, 0, 0.6);
-    color: white;
     border-radius: 9999px;
-    padding: 0.5rem;
-    transition: background-color 200ms;
-    z-index: 10;
-}
-.modal-close-btn:hover {
-    background-color: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(234, 88, 12, 0.25);
+    background: white;
 }
 
-/* Specific styling for the store info modal content */
-#storeInfoModal .modal-content-wrapper {
-    max-width: 450px;
-    padding: 2rem;
-}
-#storeInfoModal .modal-content-wrapper h2 {
-    font-size: 1.75rem;
-    line-height: 2.25rem;
-}
-#storeInfoModal .modal-content-wrapper p {
-    font-size: 0.95rem;
-    line-height: 1.5;
-}
-#storeInfoModal .modal-content-wrapper .text-lg {
-    font-size: 1.125rem;
+#storeName {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
 }
 
-/* Styling for product image popup content - UPDATED FOR LAPTOPS */
-#imagePopupModal .modal-content-wrapper {
-    max-width: 380px; /* Smaller for laptops */
-    padding: 1rem;
+@media (min-width: 640px) {
+    #storeName {
+        font-size: 1.35rem;
+    }
+}
+
+/* Segmented Control for View Toggle */
+.view-toggle-container {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 9999px;
+    border: 1px solid #e2e8f0;
+}
+
+.view-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    font-size: 0.875rem;
+}
+
+.view-toggle-btn:hover {
+    color: var(--text-main);
+}
+
+.view-toggle-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Search Bar */
+.search-container-wrap {
+    padding: 0.35rem 1rem 0.65rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.search-input-box {
+    position: relative;
+    display: flex;
     align-items: center;
 }
-#imagePopupModal .modal-content-wrapper img {
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    margin-bottom: 1rem;
-    max-height: 220px; /* Limit image height */
+
+.search-icon-svg {
+    position: absolute;
+    left: 0.85rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--text-subtle);
+    pointer-events: none;
 }
-#imagePopupModal .product-info-container {
-    padding: 0 1rem;
-    text-align: left;
+
+#searchMenuInput {
     width: 100%;
-}
-/* MODIFIED: Reduce font size for product name in popup */
-#popupProductName {
-    font-size: 1.1rem !important; /* Smaller for compact design */
-    font-weight: 700;
-    color: #1f2937;
-    margin-bottom: 0.4rem;
-    line-height: 1.3;
-}
-/* MODIFIED: Reduce font size for product description in popup */
-#popupProductDescription {
-    font-size: 0.8rem !important; /* Smaller for compact design */
-    color: #6b7280;
-    line-height: 1.3;
-    font-weight: 700 !important;
-    margin-bottom: 0.5rem;
-}
-/* MODIFIED: Reduce font size for product price in popup */
-#popupProductPrice {
-    color: #ea580c !important;
-    font-size: 1.1rem !important; /* Smaller for compact design */
-    font-weight: 700 !important;
+    padding: 0.6rem 2.5rem 0.6rem 2.6rem;
+    border-radius: 9999px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: var(--text-main);
+    font-size: 0.875rem;
+    font-weight: 500;
+    outline: none;
+    transition: all 0.2s ease;
 }
 
-/* Make modal even more compact on larger screens */
-@media (min-width: 1024px) { /* lg breakpoint */
-    #imagePopupModal .modal-content-wrapper {
-        max-width: 340px; /* Even smaller on laptops */
-        padding: 0.75rem;
-    }
-    
-    #imagePopupModal .product-info-container {
-        padding: 0 0.5rem;
-    }
-    
-    /* Reduce image size */
-    #imagePopupModal .modal-content-wrapper img {
-        margin-bottom: 0.75rem;
-        max-height: 180px;
-    }
-    
-    /* Adjust font sizes for smaller modal */
-    #popupProductName {
-        font-size: 1rem !important;
-        margin-bottom: 0.3rem;
-    }
-    
-    #popupProductDescription {
-        font-size: 0.75rem !important;
-        line-height: 1.2;
-    }
-    
-    #popupProductPrice {
-        font-size: 1rem !important;
-    }
+#searchMenuInput:focus {
+    background: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
 }
 
-@media (min-width: 1280px) { /* xl breakpoint */
-    #imagePopupModal .modal-content-wrapper {
-        max-width: 320px; /* Smallest on large desktop screens */
-    }
+#searchMenuInput::placeholder {
+    color: var(--text-subtle);
+    font-weight: 400;
 }
 
-/* Keep mobile sizes reasonable */
-@media (max-width: 768px) { /* md breakpoint and below */
-    #imagePopupModal .modal-content-wrapper {
-        max-width: 85vw;
-        margin: 0 auto;
-    }
+#clearSearchBtn {
+    position: absolute;
+    right: 0.85rem;
+    color: var(--text-subtle);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    transition: color 0.2s ease;
 }
 
-/* Apply Kantumruy Pro for Khmer text, Inter for English, with bold weight */
-body, h1, h2, h3, h4, p, a, span, div, input, select, textarea, button, th, td, li {
-    font-family: 'Kantumruy Pro', 'Inter', sans-serif !important;
-    font-weight: 700; /* Apply bold weight to all text elements */
-}
-/* Override for specific elements if needed to be less bold */
-.text-sm, .text-base, .text-gray-600 { /* Adjust as needed for descriptions/smaller text */
-    font-weight: 400; /* Regular weight for descriptions and messages */
-}
-.font-bold {
-    font-weight: 700 !important; /* Ensure Tailwind's font-bold is respected */
-}
-.font-semibold {
-    font-weight: 600 !important; /* Ensure Tailwind's font-semibold is respected */
+#clearSearchBtn:hover {
+    color: var(--primary);
 }
 
-/* Specifically target category tabs to ensure they are bold */
+/* Category Tabs */
+.category-nav-bar {
+    border-top: 1px solid rgba(241, 245, 249, 0.8);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.category-nav-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.45rem 1rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+#categoryTabs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#categoryTabs > li {
+    flex-shrink: 0;
+}
+
 #categoryTabs a {
-    font-weight: 700 !important; /* Make category tab links bold */
-    font-size: 1rem; /* Increased font size for better readability */
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: #ffffff;
+    border: 1px solid var(--surface-border);
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
+#categoryTabs a:hover {
+    color: var(--text-main);
+    border-color: #cbd5e1;
+    background: #f8fafc;
+    transform: translateY(-1px);
+}
 
+#categoryTabs a.active-chip {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 3px 10px var(--primary-glow);
+    transform: translateY(-1px);
+}
 
-/* Custom styling for the banner image */
+/* ==========================================================================
+   Store Banner Slider
+   ========================================================================== */
+
 .store-banner-container {
     position: relative;
     width: 100%;
-    height: 170px; /* Reduced height for mobile */
+    max-width: 1200px;
+    height: 160px;
+    margin: 0.75rem auto 1.25rem;
+    border-radius: var(--radius-card);
     overflow: hidden;
-    margin-bottom: 1.5rem;
-    border-radius: 0.75rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow-soft);
+    background: #f1f5f9;
+}
+
+@media (min-width: 640px) {
+    .store-banner-container {
+        height: 220px;
+        margin: 1rem auto 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .store-banner-container {
+        height: 300px;
+        margin: 1.25rem auto 1.75rem;
+    }
 }
 
 .store-banner-slide {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     opacity: 0;
-    transition: opacity 1s ease-in-out;
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s ease;
 }
 
 .store-banner-slide.active {
@@ -621,283 +351,452 @@ body, h1, h2, h3, h4, p, a, span, div, input, select, textarea, button, th, td, 
 
 .slider-dots {
     position: absolute;
-    bottom: 10px;
+    bottom: 0.75rem;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 8px;
-    z-index: 10; /* Ensure dots are above banners */
+    gap: 6px;
+    z-index: 10;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 4px 10px;
+    border-radius: 9999px;
 }
 
 .dot {
-    width: 10px;
-    height: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
     background-color: rgba(255, 255, 255, 0.5);
-    border-radius: 50%;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .dot.active {
-    background-color: rgba(255, 255, 255, 0.9);
+    width: 18px;
+    background-color: #ffffff;
 }
 
-/* Responsive adjustments for the banner */
-@media (min-width: 768px) { /* md breakpoint */
-    .store-banner-container {
-        height: 300px; /* Taller on tablets */
-    }
-}
-@media (min-width: 1024px) { /* lg breakpoint */
-    .store-banner-container {
-        height: 400px; /* Even taller on desktops */
-    }
-}
+/* ==========================================================================
+   Category Title & Layout Section
+   ========================================================================== */
 
-/* --- Mobile App Feel Tweaks --- */
-body { background: #fafafa; }
-main { padding-bottom: 5.5rem; } /* space for bottom nav */
-
-/* Pill-style category chips */
-#categoryTabs { gap: 0.5rem; }
-#categoryTabs a {
-    border: 1px solid #fed7aa; /* orange-200 */
-    background: #fff7ed;      /* orange-50 */
-    color: #9a3412;           /* orange-800 */
-    padding: 0.5rem 0.85rem;
-    border-radius: 999px;
-    font-weight: 700 !important;
-    font-size: 0.93rem; /* Increased font size for better readability */
-    transition: transform 120ms ease, background-color 200ms ease;
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    white-space: nowrap;
-}
-#categoryTabs a:hover { transform: translateY(-1px); }
-#categoryTabs a.active-chip {
-    background: #ffedd5;      /* orange-100 */
-    border-color: #fb923c;    /* orange-400 */
-    color: #c2410c;           /* orange-700 */
-}
-
-/* Make tabs nicely scrollable with snapping feel */
-.tabs-scroll {
-    scroll-snap-type: x mandatory;
-}
-#categoryTabs > li { scroll-snap-align: start; }
-
-/* Bottom navigation bar */
-.bottom-nav {
-    position: fixed;
-    left: 0; 
-    right: 0; 
-    bottom: 0;
-    background: #ea580c;
-    border-top: 1px solid #c2410c;
-    box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
-    z-index: 40;
-    transition: all 0.3s ease;
-}
-
-/* Hidden state for desktop */
-.bottom-nav.hidden {
-    transform: translateY(100%);
-    opacity: 0;
-    visibility: hidden;
-}
-
-/* Bottom nav layout */
-.bottom-nav .nav-wrap {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: .5rem;
-    padding: .10rem 0;
-    max-width: 900px;
+#menuContent {
+    max-width: 1200px;
     margin: 0 auto;
+    padding: 0.5rem 1rem 6rem;
 }
 
-.bottom-nav button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: .35rem 0;
-    gap: .15rem;
-    font-size: .7rem;
-    color: #fff;
-}
-
-.bottom-nav button.active { 
-    color: #fed7aa; 
-}
-
-/* Floating "scroll to top" button (FAB) */
-.fab-top {
-    position: fixed;
-    right: 1rem;
-    bottom: 4.5rem; /* above bottom nav */
-    width: 3.25rem; height: 3.25rem;
-    border-radius: 9999px;
-    display: flex; align-items: center; justify-content: center;
-    background: #ea580c;
-    color: #fff;
-    box-shadow: 0 10px 20px rgba(234,88,12,.35);
-    z-index: 45;
-    border: none;
-}
-.fab-top.hidden { display: none; }
-
-/* Bottom-sheet style for the image popup (mobile drawer) */
-#imagePopupModal.modal-overlay {
-    align-items: flex-end; /* push to bottom like a sheet */
-}
-#imagePopupModal .modal-content-wrapper {
-    width: 100%;
-    max-width: 640px;
-    border-top-left-radius: 1.25rem;
-    border-top-right-radius: 1.25rem;
-    border-bottom-left-radius: 0.75rem;
-    border-bottom-right-radius: 0.75rem;
-    transform: translateY(8px);
-    animation: slideUp 220ms ease-out forwards;
-}
-@keyframes slideUp {
-    from { transform: translateY(24px); opacity: .98; }
-    to   { transform: translateY(0);    opacity: 1; }
-}
-
-/* Reduce the store name font size for smaller screens */
-#storeName {
-    font-size: 1.25rem; /* text-xl */
-}
-
-/* Adjust for larger screens */
-@media (min-width: 640px) { /* sm breakpoint */
-    #storeName {
-        font-size: 1.5rem; /* text-2xl */
-    }
-}
-/* MODIFIED: Category selection modal styling */
-#categorySelectionModal .modal-content-wrapper {
-    max-width: 500px;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-#categorySelectionModal h2 {
-    font-size: 1.75rem;
+.category-title {
+    position: sticky;
+    top: 135px;
+    z-index: 20;
+    background: rgba(248, 250, 252, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 0.65rem 0.5rem;
+    margin: 1.5rem 0 0.85rem 0;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: #1f2937;
-    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7);
 }
-#categorySelectionModal .category-list-item {
+
+.category-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 1.15rem;
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   Product Grid Cards (Clean Modern Look)
+   ========================================================================== */
+
+.product-card {
+    background: #ffffff;
+    border-radius: var(--radius-card);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(234, 88, 12, 0.25);
+}
+
+.product-image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.product-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+.product-card-body {
+    padding: 0.75rem 0.85rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.product-card-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.35;
+    margin-bottom: 0.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-card-description {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-card-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.75rem 1rem;
-    background-color: #fff7ed; /* orange-50 */
-    border: 1px solid #fed7aa; /* orange-200 */
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-}
-#categorySelectionModal .category-list-item:hover {
-    background-color: #ffedd5; /* orange-100 */
-    transform: translateY(-1px);
-}
-#categorySelectionModal .category-list-item.active {
-    background-color: #ffedd5; /* orange-100 */
-    border-color: #fb923c; /* orange-400 */
-    font-weight: 700;
-    color: #c2410c; /* orange-700 */
-}
-#categorySelectionModal .category-list-item span {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #9a3412; /* orange-800 */
-}
-#categorySelectionModal .category-list-item .fas {
-    color: #fb923c; /* orange-400 */
+    margin-top: auto;
+    padding-top: 0.4rem;
+    border-top: 1px dashed rgba(241, 245, 249, 1);
 }
 
-/* Nav toggle button - hidden by default */
-.nav-toggle-btn {
-    position: fixed;
-    right: 1rem;
-    bottom: 1rem;
-    width: 3rem;
-    height: 3rem;
+.product-card-price {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+}
+
+.product-card-btn {
+    width: 1.75rem;
+    height: 1.75rem;
     border-radius: 50%;
-    background: #ea580c;
-    color: white;
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
-    z-index: 50;
-    display: none;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
 }
 
-.nav-toggle-btn:hover {
-    background: #c2410c;
+.product-card:hover .product-card-btn {
+    background: var(--primary);
+    color: #ffffff;
     transform: scale(1.1);
 }
 
-.nav-toggle-btn i {
-    font-size: 1.2rem;
-    transition: transform 0.3s ease;
+/* ==========================================================================
+   Product List View (Clean Modern Rows)
+   ========================================================================== */
+
+.product-list-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    background: #ffffff;
+    border-radius: var(--radius-card);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 0.65rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    gap: 0.85rem;
 }
 
-.nav-toggle-btn.rotated i {
-    transform: rotate(180deg);
+.product-list-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(234, 88, 12, 0.25);
 }
 
-/* Show toggle button only on desktop (1024px+) */
-@media (min-width: 1024px) {
-    .nav-toggle-btn {
-        display: flex !important;
-    }
+.product-list-item .list-image-container {
+    position: relative;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #f1f5f9;
 }
 
-/* Hide toggle button and prevent hiding on mobile */
-@media (max-width: 1023px) {
-    .nav-toggle-btn {
-        display: none !important;
-    }
-    
-    .bottom-nav {
-        transform: translateY(0) !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-    }
-    
-    .bottom-nav.hidden {
-        transform: translateY(0) !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-    }
-    
-    main {
-        padding-bottom: 5.5rem !important;
-    }
+.product-list-item .list-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
 }
 
-/* Social Media Icons Styling for Modal Popup - UPDATED WITH REAL COLORS */
+.product-list-item:hover .list-image {
+    transform: scale(1.06);
+}
+
+.product-list-item .list-content {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.product-list-item .list-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.3;
+    margin-bottom: 0.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-list-item .list-desc {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-list-item .list-price-wrap {
+    text-align: right;
+    flex-shrink: 0;
+    padding-left: 0.5rem;
+}
+
+.product-list-item .list-price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Load More Products Button
+   ========================================================================== */
+
+#loadMoreBtn {
+    background: #ffffff;
+    border: 1px solid var(--surface-border);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 9999px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    min-width: 200px;
+}
+
+#loadMoreBtn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--primary-glow);
+}
+
+#loadMoreBtn:active {
+    transform: translateY(0);
+}
+
+.load-more-main {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+}
+
+.load-more-count {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+#loadMoreBtn.loading {
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Modern Modals & Bottom Sheets
+   ========================================================================== */
+
+.modal-backdrop-blur {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal-backdrop-blur.hidden,
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUpModal {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.clean-modal-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUpModal 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-close-circle {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    z-index: 20;
+    transition: all 0.2s ease;
+}
+
+.modal-close-circle:hover {
+    background: rgba(15, 23, 42, 0.85);
+    transform: scale(1.08);
+}
+
+/* Product Popup Square Image */
+.popup-image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f1f5f9;
+    border-radius: 20px 20px 0 0;
+}
+
+#popupImage {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px 20px 0 0;
+    background: #f1f5f9;
+}
+
+.popup-details-wrap {
+    padding: 1.25rem 1.25rem 1.5rem;
+}
+
+#popupProductName {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.3;
+    margin-bottom: 0.35rem;
+}
+
+#popupProductDescription {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 0.85rem;
+}
+
+#popupProductPrice {
+    display: inline-block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    margin-bottom: 1.25rem;
+}
+
+/* Social Media Icons */
 .social-media-icons {
     display: flex;
+    align-items: center;
     justify-content: center;
     gap: 14px;
-    margin-top: 1.2rem;
-    padding: 0.9rem 0;
+    padding-top: 1.25rem;
+    margin-top: 0.5rem;
     position: relative;
     width: 100%;
 }
 
-/* Add dark yellow straight line above the icons */
 .social-media-icons::before {
     content: '';
     position: absolute;
@@ -905,185 +804,53 @@ main { padding-bottom: 5.5rem; } /* space for bottom nav */
     left: 10%;
     right: 10%;
     height: 2px;
-    background: #d97706; /* Dark yellow color */
-    border-radius: 1px;
+    background: #d97706;
+    border-radius: 2px;
 }
 
-.social-icon-modal {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+.store-modal-socials {
     position: relative;
-    overflow: hidden;
-    border: 2px solid transparent;
+    padding-top: 1.25rem;
+    margin-top: 0.5rem;
 }
 
-.social-icon-modal:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
-    border-color: rgba(255, 255, 255, 0.4);
-}
-
-.social-icon-modal:active {
-    transform: translateY(-1px);
-}
-
-.social-icon-modal::before {
+.store-modal-socials::before {
     content: '';
     position: absolute;
     top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%);
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: #d97706;
+    border-radius: 2px;
+}
+
+.social-icon-modal {
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* Facebook - REAL BRAND COLOR */
-.social-icon-modal.facebook {
-    background: #1877F2; /* Official Facebook blue */
-    color: white;
+.social-icon-modal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
 
-.social-icon-modal.facebook:hover {
-    background: #166FE5; /* Darker Facebook blue */
-}
+.social-icon-modal.facebook { background: #1877F2; }
+.social-icon-modal.tiktok { background: #000000; }
+.social-icon-modal.telegram { background: #0088cc; }
 
-/* TikTok - REAL BRAND COLORS */
-.social-icon-modal.tiktok {
-    background: #000000; /* Official TikTok black */
-    color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.social-icon-modal.tiktok::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(
-        45deg,
-        #25F4EE 0%,
-        #000000 30%,
-        #000000 70%,
-        #FE2C55 100%
-    );
-    opacity: 0.8;
-    transition: opacity 0.3s ease;
-}
-
-.social-icon-modal.tiktok:hover::before {
-    opacity: 1;
-}
-
-.social-icon-modal.tiktok i {
-    position: relative;
-    z-index: 1;
-}
-
-/* Telegram - REAL BRAND COLOR */
-.social-icon-modal.telegram {
-    background: #0088cc; /* Official Telegram blue */
-    color: white;
-}
-
-.social-icon-modal.telegram:hover {
-    background: #0077B5; /* Darker Telegram blue */
-}
-
-/* Icon size adjustment */
-.social-icon-modal i {
-    font-size: 16px !important;
-    z-index: 1;
-}
-
-/* Pulse animation on hover */
-.social-icon-modal:hover i {
-    animation: pulse 0.6s ease-in-out;
-}
-
-@keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-    100% { transform: scale(1); }
-}
-
-/* Add subtle glow effect on hover */
-.social-icon-modal:hover::after {
-    content: '';
-    position: absolute;
-    top: -4px;
-    left: -4px;
-    right: -4px;
-    bottom: -4px;
-    border-radius: 50%;
-    background: inherit;
-    filter: blur(6px);
-    opacity: 0.3;
-    z-index: -1;
-}
-
-/* Adjust social icons for smaller modal on desktop */
-@media (min-width: 1024px) {
-    .social-media-icons {
-        margin-top: 1rem;
-        padding: 0.7rem 0;
-        gap: 12px;
-    }
-    
-    .social-icon-modal {
-        width: 36px;
-        height: 36px;
-    }
-    
-    .social-icon-modal i {
-        font-size: 15px !important;
-    }
-}
-
-/* Responsive adjustments */
-@media (max-width: 480px) {
-    .social-media-icons {
-        gap: 12px;
-    }
-    
-    .social-icon-modal {
-        width: 38px;
-        height: 38px;
-    }
-    
-    .social-icon-modal i {
-        font-size: 15px !important;
-    }
-}
-
-@media (max-width: 360px) {
-    .social-media-icons {
-        gap: 10px;
-    }
-    
-    .social-icon-modal {
-        width: 36px;
-        height: 36px;
-    }
-    
-    .social-icon-modal i {
-        font-size: 14px !important;
-    }
-}
-/* UPDATED: Telegram Dropdown Styles - Click to open */
+/* Telegram Dropdowns */
 .telegram-dropdown {
     position: relative;
-    display: none; /* Hidden by default, shown when links exist */
 }
 
 .telegram-dropdown.active .telegram-dropdown-menu {
@@ -1091,603 +858,410 @@ main { padding-bottom: 5.5rem; } /* space for bottom nav */
 }
 
 .telegram-dropdown-menu {
+    display: none;
     position: absolute;
-    bottom: 100%;
+    bottom: 115%;
     left: 50%;
     transform: translateX(-50%);
-    margin-bottom: 0.5rem;
-    background: white;
-    border-radius: 0.75rem;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e5e7eb;
-    min-width: 14rem;
-    z-index: 1000;
-    display: none;
-    animation: dropdownFadeIn 0.2s ease-out;
-}
-
-@keyframes dropdownFadeIn {
-    from {
-        opacity: 0;
-        transform: translateX(-50%) translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-    }
-}
-
-.telegram-dropdown-items {
-    max-height: 15rem;
-    overflow-y: auto;
-    padding: 0.5rem;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba(226, 232, 240, 0.8);
+    min-width: 15rem;
+    z-index: 100;
+    overflow: hidden;
+    padding: 0.4rem;
 }
 
 .telegram-dropdown-item {
     display: flex;
     align-items: center;
-    padding: 0.75rem 1rem;
-    color: #374151;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    color: var(--text-main);
     text-decoration: none;
-    border-radius: 0.5rem;
-    transition: all 0.2s ease;
+    border-radius: 8px;
     font-size: 0.875rem;
     font-weight: 500;
-    white-space: nowrap;
-    margin-bottom: 0.25rem;
-}
-
-.telegram-dropdown-item:last-child {
-    margin-bottom: 0;
+    transition: background 0.15s ease;
 }
 
 .telegram-dropdown-item:hover {
-    background-color: #f3f4f6;
-    color: #1f2937;
-    transform: translateY(-1px);
+    background: #f1f5f9;
+    color: #0088cc;
 }
 
 .telegram-dropdown-item i {
-    margin-right: 0.75rem;
     color: #0088cc;
-    width: 1rem;
-    text-align: center;
-    font-size: 1rem;
 }
 
-/* Ensure dropdown appears above other content */
-.telegram-dropdown-menu {
-    z-index: 1000;
-}
-
-/* Add a small arrow to the dropdown */
-.telegram-dropdown-menu::before {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border: 6px solid transparent;
-    border-top-color: white;
-}
-
-/* Mobile-friendly dropdown */
-@media (max-width: 768px) {
-    .telegram-dropdown-menu {
-        position: fixed;
-        bottom: 80px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 90%;
-        max-width: 300px;
-    }
-    
-    .telegram-dropdown-menu::before {
-        display: none;
-    }
-}
-
-/* Style for active Telegram icon when dropdown is open */
-.telegram-dropdown.active .social-icon-modal.telegram {
-    background-color: #0088cc;
-    transform: scale(1.1);
-}
-
-/* Add these styles to your existing CSS */
-.telegram-dropdown-item.loading {
-    opacity: 0.7;
-    pointer-events: none;
-}
-
-.telegram-dropdown-item.loading::after {
-    content: '...';
-    margin-left: 5px;
-    animation: dots 1.5s infinite;
-}
-
-.telegram-dropdown-item.sharing {
-    background-color: #e3f2fd !important;
-    color: #1976d2 !important;
-}
-
-.telegram-dropdown-item.sharing i {
-    animation: pulse 1s infinite;
-}
-
-@keyframes dots {
-    0%, 20% { content: '.'; }
-    40% { content: '..'; }
-    60%, 100% { content: '...'; }
-}
-
-@keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
-}
-
-/* Store Info Telegram Dropdown Styles */
-.telegram-dropdown-store {
-    position: relative;
-    display: inline-block;
-}
-
-.telegram-dropdown-store.active .telegram-dropdown-menu-store {
-    display: block !important;
-}
-
-.telegram-dropdown-menu-store {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-bottom: 0.5rem;
-    background: white;
-    border-radius: 0.75rem;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e5e7eb;
-    min-width: 14rem;
-    z-index: 1000;
-    display: none;
-    animation: dropdownFadeIn 0.2s ease-out;
-}
-
-.telegram-dropdown-items-store {
-    max-height: 15rem;
-    overflow-y: auto;
-    padding: 0.5rem;
-}
-
-.telegram-dropdown-item-store {
+/* Category Modal List */
+#categorySelectionModal .category-list-item {
     display: flex;
     align-items: center;
-    padding: 0.75rem 1rem;
-    color: #374151;
-    text-decoration: none;
-    border-radius: 0.5rem;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
     transition: all 0.2s ease;
-    font-size: 0.875rem;
-    font-weight: 500;
-    white-space: nowrap;
-    margin-bottom: 0.25rem;
-}
-/* Professional system fonts - NO EXTRA FONT NEEDED */
-.store-name-english {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.015em;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-main);
 }
 
+#categorySelectionModal .category-list-item:hover {
+    background-color: var(--primary-light);
+    border-color: rgba(234, 88, 12, 0.3);
+    color: var(--primary);
+    transform: translateX(3px);
+}
+
+#categorySelectionModal .category-list-item i {
+    color: var(--text-subtle);
+}
+
+/* ==========================================================================
+   Bottom Mobile App Bar
+   ========================================================================== */
+
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.04);
+    z-index: 40;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bottom-nav.hidden {
+    transform: translateY(100%);
+}
+
+.bottom-nav .nav-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0.35rem 0.5rem;
+}
+
+.bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.4rem 0;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bottom-nav button i {
+    font-size: 1.15rem;
+    transition: transform 0.2s ease;
+}
+
+.bottom-nav button.active {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.bottom-nav button.active i {
+    transform: translateY(-2px);
+}
+
+/* Scroll to top FAB */
+.fab-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 4.75rem;
+    width: 2.85rem;
+    height: 2.85rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.25);
+    z-index: 45;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fab-top:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+
+.fab-top.hidden {
+    display: none;
+}
+
+/* Desktop nav toggle button */
+.nav-toggle-btn {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    color: var(--text-muted);
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+@media (min-width: 1024px) {
+    .nav-toggle-btn {
+        display: flex !important;
+    }
+}
+
+.nav-toggle-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.05);
+}
+
+.nav-toggle-btn.rotated i {
+    transform: rotate(180deg);
+}
+
+/* Store details typography helpers */
 .store-name-khmer {
     font-family: 'Kantumruy Pro', sans-serif !important;
-    font-weight: 700 !important;
 }
 
-.telegram-dropdown-item-store:last-child {
-    margin-bottom: 0;
-}
-
-.telegram-dropdown-item-store:hover {
-    background-color: #f3f4f6;
-    color: #1f2937;
-    transform: translateY(-1px);
-}
-
-.telegram-dropdown-item-store i {
-    margin-right: 0.75rem;
-    color: #0088cc;
-    width: 1rem;
-    text-align: center;
-    font-size: 1rem;
-}
-
-/* Active state for store Telegram icon */
-.telegram-dropdown-store.active #storeTelegramIcon {
-    color: #0088cc;
-    transform: scale(1.1);
-}
-/* Enhanced Store Banner Styles */
-.store-banner-container {
-    position: relative;
-    width: calc(100% - 32px); /* Account for padding */
-    height: 180px; /* Better height for mobile */
-    overflow: hidden;
-    margin: 16px auto; /* Center with margin */
-    border-radius: 16px; /* More rounded corners */
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Enhanced shadow */
-    background: #f8fafc; /* Fallback background */
-}
-
-.store-banner-slide {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensure images cover properly */
-    opacity: 0;
-    transition: opacity 0.8s ease-in-out;
-    border-radius: 16px; /* Match container */
-}
-
-.store-banner-slide.active {
-    opacity: 1;
-}
-
-.slider-dots {
-    position: absolute;
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 8px;
-    z-index: 10;
-    background: rgba(0, 0, 0, 0.4); /* Background for better visibility */
-    padding: 6px 12px;
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-}
-
-.dot {
-    width: 10px;
-    height: 10px;
-    background-color: rgba(255, 255, 255, 0.6);
-    border-radius: 50%;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.dot.active {
-    background-color: #ffffff;
-    transform: scale(1.2);
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
-}
-
-.dot:hover {
-    background-color: rgba(255, 255, 255, 0.9);
-    transform: scale(1.1);
-}
-
-/* Enhanced Responsive Design */
-@media (min-width: 640px) { /* sm breakpoint */
-    .store-banner-container {
-        height: 220px;
-        margin: 20px auto;
-        width: calc(100% - 40px); /* Adjust width for tablet */
-    }
-}
-
-@media (min-width: 768px) { /* md breakpoint */
-    .store-banner-container {
-        height: 280px;
-        margin: 24px auto;
-        width: calc(100% - 48px);
-        border-radius: 20px; /* Slightly more rounded on larger screens */
-    }
-    
-    .slider-dots {
-        bottom: 16px;
-        padding: 8px 16px;
-    }
-    
-    .dot {
-        width: 12px;
-        height: 12px;
-    }
-}
-
-@media (min-width: 1024px) { /* lg breakpoint */
-    .store-banner-container {
-        height: 320px;
-        margin: 28px auto;
-        width: calc(100% - 56px);
-        max-width: 1200px; /* Limit maximum width */
-    }
-    
-    .store-banner-slide {
-        border-radius: 20px;
-    }
-}
-
-@media (min-width: 1280px) { /* xl breakpoint */
-    .store-banner-container {
-        height: 360px;
-        margin: 32px auto;
-    }
-}
-
-/* Very small screens */
-@media (max-width: 360px) {
-    .store-banner-container {
-        height: 160px;
-        margin: 12px auto;
-        width: calc(100% - 24px);
-        border-radius: 12px;
-    }
-    
-    .slider-dots {
-        bottom: 8px;
-        padding: 4px 10px;
-    }
-    
-    .dot {
-        width: 8px;
-        height: 8px;
-    }
-}
-
-/* Ensure banner images load properly */
-.store-banner-slide {
-    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-}
-
-/* Loading state for banner */
-.store-banner-container.loading {
-    background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
-    background-size: 200% 100%;
-    animation: loading 1.5s infinite;
-}
-
-@keyframes loading {
-    0% {
-        background-position: 200% 0;
-    }
-    100% {
-        background-position: -200% 0;
-    }
-}
-
-/* Banner image hover effects for desktop */
-@media (min-width: 1024px) {
-    .store-banner-container:hover .store-banner-slide {
-        transform: scale(1.02);
-        transition: transform 0.5s ease;
-    }
-    
-    .store-banner-slide {
-        transition: transform 0.5s ease, opacity 0.8s ease-in-out;
-    }
-}
-
-/* Ensure banner doesn't interfere with other elements */
-.store-banner-container {
-    z-index: 5;
-}
-
-/* Make sure the sticky header doesn't overlap */
-.sticky.top-0.z-20.bg-white {
-    z-index: 20;
-}
-
-/* Adjust main content spacing when banner is present */
-.store-banner-container:not(.hidden) + #menuContent {
-    margin-top: 8px;
+.store-name-english {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
 }
 </style>
 </head>
-<body class="bg-gray-100 leading-normal tracking-normal flex flex-col min-h-screen">
+
+<body class="flex flex-col min-h-screen">
 
     <!-- Sticky Navbar Wrapper -->
-    <div class="sticky top-0 z-20 bg-white">
-        <!-- Header for Store Info -->
-        <header class="py-3 px-4 flex items-center justify-between border-b border-gray-200">
-            <div id="storeHeaderInfo" class="flex items-center space-x-3 cursor-pointer">
-                <img id="storeLogo" src="" alt="Store Logo" class="h-12 w-12 object-contain rounded-full border border-orange-500 p-1 bg-white" style="display: none;">
-                <h1 id="storeName" class="text-xl sm:text-2xl font-bold text-orange-600"></h1>
+    <div class="sticky-header-wrapper">
+        <!-- Store Header -->
+        <header class="store-header">
+            <div id="storeHeaderInfo" title="Click to view store information">
+                <img id="storeLogo" src="" alt="Store Logo" style="display: none;">
+                <h1 id="storeName" class="truncate">Store Name</h1>
             </div>
-            <!-- View Toggle Icons -->
-            <div class="flex items-center space-x-3">
-                <button id="gridViewBtn" class="text-orange-600 hover:text-orange-800 focus:outline-none">
-                    <i class="fas fa-th-large text-xl"></i> <!-- Grid icon -->
+            
+            <!-- View Toggle Segmented Control -->
+            <div class="view-toggle-container">
+                <button id="gridViewBtn" class="view-toggle-btn active" title="Grid View" aria-label="Grid View">
+                    <i class="fas fa-th-large"></i>
                 </button>
-                <button id="listViewBtn" class="text-gray-400 hover:text-orange-600 focus:outline-none">
-                    <i class="fas fa-list text-xl"></i> <!-- List icon -->
+                <button id="listViewBtn" class="view-toggle-btn" title="List View" aria-label="List View">
+                    <i class="fas fa-list"></i>
                 </button>
             </div>
         </header>
 
-        <!-- Search Bar -->
-        <div class="py-2 px-4 shadow-sm border-b border-gray-200">
-            <div class="container mx-auto">
-                <div class="relative">
-                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-orange-400">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    </span>
-                    <input type="text" id="searchMenuInput" placeholder="ស្វែងរក..." class="w-full pl-10 pr-10 py-1.5 rounded-lg border border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-700 font-semibold">
-                    <!-- Clear Button -->
-                    <button id="clearSearchBtn" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-orange-500 hidden">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
+        <!-- Search Input -->
+        <div class="search-container-wrap">
+            <div class="search-input-box">
+                <span class="search-icon-svg">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </span>
+                <input type="text" id="searchMenuInput" placeholder="ស្វែងរកផលិតផល... (Find products)" autocomplete="off">
+                <button id="clearSearchBtn" class="hidden" title="Clear search" aria-label="Clear search">
+                    <i class="fas fa-times-circle"></i>
+                </button>
             </div>
         </div>
 
-        <!-- Category Tabs -->
-        <nav class="shadow-sm border-b border-gray-200">
-            <div class="container mx-auto px-4 overflow-x-auto whitespace-nowrap scrollbar-hide tabs-scroll">
-                <ul id="categoryTabs" class="flex space-x-4 py-1">
-                    <!-- Category tabs will be loaded here by JavaScript -->
+        <!-- Category Horizontal Tabs -->
+        <nav class="category-nav-bar">
+            <div class="category-nav-wrap scrollbar-hide">
+                <ul id="categoryTabs">
+                    <!-- Loaded dynamically via JS -->
                 </ul>
             </div>
         </nav>
-    </div> <!-- End of Sticky Navbar Wrapper -->
+    </div>
 
-    <main class="container mx-auto px-4 py-6 flex-grow">
-        <!-- MODIFIED: Store Banner Slider Container -->
-        <div id="storeBannerContainer" class="store-banner-container hidden">
-            <!-- Banner images will be loaded here by JavaScript -->
-            <div id="sliderDots" class="slider-dots"></div>
+    <!-- Main Menu Content Container -->
+    <main class="flex-grow w-full">
+        <!-- Store Banner Slider -->
+        <div class="px-4">
+            <div id="storeBannerContainer" class="store-banner-container hidden">
+                <div id="sliderDots" class="slider-dots"></div>
+            </div>
         </div>
         
+        <!-- Menu Items Display -->
         <div id="menuContent">
-            <!-- Menu items will be loaded here by JavaScript, grouped by category -->
-            <p id="loadingMessage" class="text-center text-gray-500 text-lg mt-12">Loading menu...</p>
-            <p id="noMenuMessage" class="text-center text-gray-500 text-lg mt-12 hidden">No menu items found for this store.</p>
-            <p id="noSearchResultsMessage" class="text-center text-gray-500 text-lg mt-12 hidden">No matching items found.</p>
+            <div id="loadingMessage" class="flex flex-col items-center justify-center py-20 text-slate-400">
+                <i class="fas fa-circle-notch fa-spin text-3xl mb-3 text-orange-500"></i>
+                <p class="text-sm font-medium">កំពុងផ្ទុកបញ្ជីមុខម្ហូប... (Loading menu...)</p>
+            </div>
+            
+            <div id="noMenuMessage" class="text-center py-20 text-slate-400 hidden">
+                <i class="fas fa-utensils text-4xl mb-3 opacity-40"></i>
+                <p class="text-base font-medium">មិនមានទិន្នន័យមុខម្ហូបទេ (No menu items found)</p>
+            </div>
+            
+            <div id="noSearchResultsMessage" class="text-center py-20 text-slate-400 hidden">
+                <i class="fas fa-search text-4xl mb-3 opacity-40"></i>
+                <p class="text-base font-medium">មិនមានលទ្ធផលស្វែងរកទេ (No matching items found)</p>
+            </div>
         </div>
     </main>
 
-    <!-- <footer class="bg-orange-600 text-white py-4 mt-auto">
-        <div class="container mx-auto px-4 text-center text-sm">
-            &copy; © 2025 Yeung Shi Group. All rights reserved.
-        </div>
-    </footer> -->
-
-    <!-- NEW: Bottom Nav Toggle Button (Visible only on desktop) -->
-    <button id="navToggleBtn" class="nav-toggle-btn" title="Hide Bottom Navigation">
+    <!-- Desktop Bottom Nav Toggle Button -->
+    <button id="navToggleBtn" class="nav-toggle-btn" title="Toggle Navigation" aria-label="Toggle Navigation">
         <i class="fas fa-chevron-down"></i>
     </button>
 
-    <!-- Image Popup Modal Structure -->
-    <div id="imagePopupModal" class="fixed inset-0 bg-black bg-opacity-70 hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-lg shadow-xl w-full max-w-md md:max-w-lg lg:max-w-xl max-h-[90vh] overflow-y-auto relative p-4 flex flex-col items-center">
-            <button id="closeImagePopupBtn" class="absolute top-3 right-3 text-white bg-gray-800 rounded-full p-2 hover:bg-gray-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-white z-10">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    <!-- Product Detail Modal Popup -->
+    <div id="imagePopupModal" class="modal-backdrop-blur hidden">
+        <div class="clean-modal-card">
+            <button id="closeImagePopupBtn" class="modal-close-circle" aria-label="Close modal">
+                <i class="fas fa-times"></i>
             </button>
-            <img id="popupImage" src="" alt="Popup Image" class="block w-full h-auto object-contain mb-4">
-            <div class="text-left w-full px-4 product-info-container">
-                <h3 id="popupProductName" class="text-xl font-bold text-gray-800 mb-2"></h3>
-                <p id="popupProductDescription"></p>
-                <p id="popupProductPrice" class="text-lg font-bold text-orange-600"></p> <!-- Price element with orange color -->
+            <div class="popup-image-container">
+                <img id="popupImage" src="" alt="Product Detail">
             </div>
-            
-           
-                        <!-- UPDATED: Social media section -->
-        <div class="social-media-icons">
-            <a href="#" class="social-icon-modal facebook" title="Follow on Facebook" style="display: none;">
-                <i class="fab fa-facebook-f"></i>
-            </a>
-            <a href="#" class="social-icon-modal tiktok" title="Follow on TikTok" style="display: none;">
-                <i class="fab fa-tiktok"></i>
-            </a>
-            
-            <!-- Telegram Dropdown -->
-            <div class="telegram-dropdown">
-                <a href="#" class="social-icon-modal telegram" title="Choose Telegram Agent" style="display: none;">
-                    <i class="fab fa-telegram-plane"></i>
-                </a>
-                <div class="telegram-dropdown-menu">
-                    <div class="telegram-dropdown-items">
-                        <!-- Telegram links will be populated here by JavaScript -->
+            <div class="popup-details-wrap">
+                <h3 id="popupProductName"></h3>
+                <p id="popupProductDescription"></p>
+                <div id="popupProductPrice"></div>
+                
+                <!-- Social Media Contact Row -->
+                <div class="social-media-icons">
+                    <a href="#" class="social-icon-modal facebook" title="Facebook" style="display: none;">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-icon-modal tiktok" title="TikTok" style="display: none;">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    
+                    <!-- Telegram Agent Dropdown -->
+                    <div class="telegram-dropdown">
+                        <a href="#" class="social-icon-modal telegram" title="Order via Telegram" style="display: none;">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <div class="telegram-dropdown-menu">
+                            <div class="telegram-dropdown-items">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-    <!-- Store Info Popup Modal Structure -->
-    <div id="storeInfoModal" class="fixed inset-0 bg-black bg-opacity-70 hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-white p-6 rounded-lg shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto relative text-center">
-            <button id="closeStoreInfoBtn" class="absolute top-3 right-3 text-white bg-gray-800 rounded-full p-2 hover:bg-gray-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-white z-10">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    <!-- Store Info Modal -->
+    <div id="storeInfoModal" class="modal-backdrop-blur hidden">
+        <div class="clean-modal-card p-6 text-center">
+            <button id="closeStoreInfoBtn" class="modal-close-circle" aria-label="Close modal">
+                <i class="fas fa-times"></i>
             </button>
-            <div class="p-4">
-                <img id="modalStoreLogo" src="" alt="Store Logo" class="h-24 w-24 object-contain rounded-full border border-orange-500 p-1 mx-auto mb-4" style="display: none;">
-                <h2 id="modalStoreName" class="text-2xl font-bold text-gray-800 mb-2"></h2>
-                <p id="modalStoreDescription" class="text-gray-600 text-sm mb-4"></p>
+            <div class="pt-2">
+                <img id="modalStoreLogo" src="" alt="Store Logo" class="h-20 w-20 object-contain rounded-full border-2 border-orange-500/30 p-1 mx-auto mb-3 bg-white shadow-sm" style="display: none;">
+                <h2 id="modalStoreName" class="text-xl font-bold text-slate-800 mb-2"></h2>
+                <p id="modalStoreDescription" class="text-slate-500 text-sm mb-5 leading-relaxed"></p>
 
-                <div class="space-y-3 mb-4">
-                    <p id="modalStorePhone" class="text-gray-700 text-lg font-semibold flex items-center justify-center">
-                        <i class="fas fa-phone-alt mr-2 text-orange-500"></i>
+                <div class="space-y-2 mb-6">
+                    <p id="modalStorePhone" class="text-slate-700 text-sm font-semibold flex items-center justify-center gap-2">
+                        <i class="fas fa-phone-alt text-orange-500"></i>
                         <span></span>
                     </p>
-                    <p id="modalStoreAddress" class="text-gray-700 text-lg font-semibold flex items-center justify-center">
-                        <i class="fas fa-map-marker-alt mr-2 text-orange-500"></i>
+                    <p id="modalStoreAddress" class="text-slate-700 text-sm font-semibold flex items-center justify-center gap-2">
+                        <i class="fas fa-map-marker-alt text-orange-500"></i>
                         <span></span>
                     </p>
                 </div>
 
-                                        <!-- UPDATED: Social media section with Telegram dropdown -->
-                <div class="flex justify-center space-x-6 text-2xl text-gray-700">
-                    <!-- Facebook -->
-                    <a href="#" target="_blank" class="hover:text-orange-600 transition duration-200 hidden" id="socialFacebook">
+                <div class="store-modal-socials flex justify-center items-center gap-4 text-xl text-slate-600">
+                    <a href="#" target="_blank" class="hover:text-orange-600 transition hidden" id="socialFacebook">
                         <i class="fab fa-facebook"></i>
                     </a>
-    
-                        <!-- NEW: Telegram Dropdown -->
-                        <div class="telegram-dropdown-store relative">
-                            <a href="#" class="hover:text-orange-600 transition duration-200 hidden" id="storeTelegramIcon">
-                                <i class="fab fa-telegram"></i>
-                            </a>
-                            <div class="telegram-dropdown-menu-store absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 hidden bg-white rounded-lg shadow-xl border border-gray-200 min-w-48 z-50">
-                                <div class="p-2">
-                                    <div class="telegram-dropdown-items-store space-y-1 max-h-60 overflow-y-auto">
-                                        <!-- Telegram links will be populated here by JavaScript -->
-                                    </div>
+                    
+                    <div class="telegram-dropdown-store relative">
+                        <a href="#" class="hover:text-orange-600 transition hidden" id="storeTelegramIcon">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <div class="telegram-dropdown-menu-store absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 hidden bg-white rounded-xl shadow-xl border border-slate-200 min-w-48 z-50">
+                            <div class="p-2">
+                                <div class="telegram-dropdown-items-store space-y-1 max-h-60 overflow-y-auto">
+                                    <!-- Populated dynamically -->
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- TikTok -->
-                        <a href="#" target="_blank" class="hover:text-orange-600 transition duration-200 hidden" id="socialTikTok">
-                            <i class="fab fa-tiktok"></i>
-                        </a>
-                        
-                        <!-- Website -->
-                        <a href="#" target="_blank" class="hover:text-orange-600 transition duration-200 hidden" id="socialWebsite">
-                            <i class="fas fa-globe"></i>
-                        </a>
                     </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- NEW: Category Selection Modal Structure -->
-    <div id="categorySelectionModal" class="fixed inset-0 bg-black bg-opacity-70 hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-lg shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto relative p-4 flex flex-col items-center">
-            <button id="closeCategorySelectionBtn" class="absolute top-3 right-3 text-white bg-gray-800 rounded-full p-2 hover:bg-gray-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-white z-10">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-            <div class="text-center w-full px-4 py-2">
-                <h2 class="text-lg font-font-medium text-gray-800 mb-4">សូមជ្រើសរើស​ប្រភេទ</h2>
-                <div id="categoryListContainer" class="space-y-3">
-                    <!-- Categories will be loaded here by JavaScript -->
+                    
+                    <a href="#" target="_blank" class="hover:text-orange-600 transition hidden" id="socialTikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    
+                    <a href="#" target="_blank" class="hover:text-orange-600 transition hidden" id="socialWebsite">
+                        <i class="fas fa-globe"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bottom Navigation (Mobile App style) -->
+    <!-- Category Selection Bottom Sheet Modal -->
+    <div id="categorySelectionModal" class="modal-backdrop-blur hidden">
+        <div class="clean-modal-card p-5">
+            <button id="closeCategorySelectionBtn" class="modal-close-circle" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="pt-2">
+                <h2 class="text-lg font-bold text-slate-800 mb-4 text-center">ជ្រើសរើសប្រភេទ (Select Category)</h2>
+                <div id="categoryListContainer" class="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom App Bar -->
     <nav class="bottom-nav" role="navigation" aria-label="Bottom Navigation">
         <div class="nav-wrap">
             <button id="navHome" class="active">
-                <i class="fas fa-home text-lg"></i>
+                <i class="fas fa-home"></i>
                 <span>ទំព័រដើម</span>
             </button>
             <button id="navCategories">
-                <i class="fas fa-th-large text-lg"></i>
+                <i class="fas fa-th-large"></i>
                 <span>កាតាឡុក</span>
             </button>
             <button id="navProfile">
-                <i class="fas fa-store text-lg"></i>
-                <span>ហាង</span>
+                <i class="fas fa-store"></i>
+                <span>ព័ត៌មានហាង</span>
             </button>
         </div>
     </nav>
 
-    <!-- Floating "Scroll to Top" button -->
+    <!-- Floating Back to Top FAB -->
     <button id="fabScrollTop" class="fab-top hidden" aria-label="Scroll to top">
         <i class="fas fa-chevron-up"></i>
     </button>
@@ -1695,62 +1269,20 @@ main { padding-bottom: 5.5rem; } /* space for bottom nav */
     <script src="/js/api.js"></script>
     <script src="/js/menu_display.js"></script>
 
-                        <!-- NEW: Bottom Nav Toggle Script -->
+    <!-- Navigation toggle script -->
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         const navToggleBtn = document.getElementById('navToggleBtn');
         const bottomNav = document.querySelector('.bottom-nav');
         
-        console.log('🔍 Bottom Nav Debug:');
-        console.log('Nav Toggle Button exists:', !!navToggleBtn);
-        console.log('Bottom Nav exists:', !!bottomNav);
-        console.log('Screen Width:', window.innerWidth);
-        console.log('Is Desktop (>=1024px):', window.innerWidth >= 1024);
-        
-        function setupNavToggle() {
-            if (navToggleBtn && bottomNav) {
-                // Remove any existing event listeners to prevent duplicates
-                navToggleBtn.replaceWith(navToggleBtn.cloneNode(true));
-                const newToggleBtn = document.getElementById('navToggleBtn');
-                
-                newToggleBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    
-                    console.log('🟡 Toggle button clicked!');
-                    console.log('Current hidden state:', bottomNav.classList.contains('hidden'));
-                    
-                    // Toggle the hidden class
-                    bottomNav.classList.toggle('hidden');
-                    this.classList.toggle('rotated');
-                    
-                    const isHidden = bottomNav.classList.contains('hidden');
-                    console.log('New hidden state:', isHidden);
-                    
-                    // Update title and aria-label
-                    this.setAttribute('title', isHidden ? 'Show Navigation' : 'Hide Navigation');
-                    this.setAttribute('aria-label', isHidden ? 'Show Navigation' : 'Hide Navigation');
-                    
-                    // Force a reflow to ensure CSS transition works
-                    void bottomNav.offsetWidth;
-                });
-                
-                console.log('✅ Nav toggle event listener attached');
-            } else {
-                console.log('❌ Nav toggle elements not found');
-            }
+        if (navToggleBtn && bottomNav) {
+            navToggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                bottomNav.classList.toggle('hidden');
+                this.classList.toggle('rotated');
+            });
         }
-        // Initialize on load
-        setupNavToggle();
-        
-        // Re-initialize when window is resized to handle responsive changes
-        window.addEventListener('resize', function() {
-            console.log('🔄 Window resized, checking nav toggle...');
-            setupNavToggle();
-        });
     });
     </script>
-
 </body>
-</html> 
-
+</html>

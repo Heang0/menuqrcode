@@ -3,6 +3,7 @@
 const express = require('express');
 const router = express.Router();
 const Store = require('../models/Store');
+const Wallpaper = require('../models/Wallpaper');
 const { protect, authorizeRoles } = require('../middleware/authMiddleware');
 const cloudinary = require('cloudinary').v2;
 const multer = require('multer');
@@ -134,64 +135,92 @@ router.put('/my-store', protect, authorizeRoles('admin', 'superadmin'), upload.f
             console.log('Logo field set to empty.');
         }
 
-        // Handle banner upload or removal
-        if (req.files && req.files.banner && req.files.banner.length > 0) {
-            console.log(`New banner files detected: ${req.files.banner.length}. Uploading and optimizing to 800x800...`);
-            if (store.banner && store.banner.length > 0) {
-                console.log(`Deleting ${store.banner.length} existing banners.`);
-                for (const bannerUrl of store.banner) {
+        // Handle banner upload, keeping existing, or removal
+        let keptBanners = [];
+        if (req.body.keptBanners) {
+            try {
+                keptBanners = typeof req.body.keptBanners === 'string' 
+                    ? JSON.parse(req.body.keptBanners) 
+                    : req.body.keptBanners;
+                if (!Array.isArray(keptBanners)) keptBanners = [keptBanners];
+            } catch (e) {
+                keptBanners = Array.isArray(req.body.keptBanners) ? req.body.keptBanners : [req.body.keptBanners];
+            }
+        } else if (req.body.removeBanner !== 'true') {
+            keptBanners = store.banner || [];
+        }
+
+        // Ensure only valid URLs belonging to store are kept
+        if (store.banner && Array.isArray(store.banner)) {
+            keptBanners = keptBanners.filter(url => store.banner.includes(url));
+        } else {
+            keptBanners = [];
+        }
+
+        // Delete any banners from Cloudinary that are being removed
+        if (store.banner && store.banner.length > 0) {
+            const bannersToDelete = (req.body.removeBanner === 'true')
+                ? store.banner
+                : store.banner.filter(url => !keptBanners.includes(url));
+
+            if (bannersToDelete.length > 0) {
+                console.log(`Deleting ${bannersToDelete.length} removed banners from Cloudinary.`);
+                for (const bannerUrl of bannersToDelete) {
                     try {
                         const publicId = bannerUrl.split('/').pop().split('.')[0];
-                        await cloudinary.uploader.destroy(publicId);
-                        console.log(`Deleted old banner: ${publicId}`);
+                        await cloudinary.uploader.destroy(`ysgstore/banners/${publicId}`);
                     } catch (deleteError) {
-                        console.warn(`Failed to delete old banner ${bannerUrl}:`, deleteError.message);
+                        try {
+                            const publicId = bannerUrl.split('/').pop().split('.')[0];
+                            await cloudinary.uploader.destroy(publicId);
+                        } catch (err2) {
+                            console.warn(`Failed to delete banner ${bannerUrl}:`, err2.message);
+                        }
+                    }
+                }
+            }
+        }
+
+        if (req.body.removeBanner === 'true') {
+            store.banner = [];
+            console.log('Banner field set to empty array.');
+        } else {
+            const newBannerUrls = [];
+            if (req.files && req.files.banner && req.files.banner.length > 0) {
+                const maxSlots = Math.max(0, 3 - keptBanners.length);
+                const bannerFiles = req.files.banner.slice(0, maxSlots);
+                console.log(`Uploading ${bannerFiles.length} new banners (keeping ${keptBanners.length} existing)...`);
+
+                for (const file of bannerFiles) {
+                    try {
+                        const uploadRes = await cloudinary.uploader.upload(
+                            `data:${file.mimetype};base64,${file.buffer.toString('base64')}`,
+                            {
+                                folder: 'ysgstore/banners',
+                                resource_type: 'image',
+                                transformation: [
+                                    {
+                                        width: 600,
+                                        crop: 'limit',
+                                        quality: 'auto:good',
+                                        fetch_format: 'auto'
+                                    }
+                                ]
+                            }
+                        );
+                        const optimizedUrl = uploadRes.secure_url.includes('/upload/')
+                            ? uploadRes.secure_url.replace('/upload/', '/upload/f_auto,q_auto,w_800/')
+                            : uploadRes.secure_url;
+                        newBannerUrls.push(optimizedUrl);
+                        console.log('Uploaded and optimized new banner (f_auto, q_auto, w_800):', optimizedUrl);
+                    } catch (uploadError) {
+                        console.error(`Failed to upload banner file: ${file.originalname}:`, uploadError.message);
                     }
                 }
             }
 
-            const newBannerUrls = [];
-            for (const file of req.files.banner) {
-                try {
-                    const uploadRes = await cloudinary.uploader.upload(
-                        `data:${file.mimetype};base64,${file.buffer.toString('base64')}`,
-                        {
-                            folder: 'ysgstore/banners',
-                            resource_type: 'image',
-                            transformation: [
-                            {
-                                width: 600,   // ✅ 600px width
-                                crop: 'limit', // ✅ Maintain aspect ratio
-                                quality: 'auto:good',
-                                fetch_format: 'auto'
-                            }
-                        ]
-                        }
-                    );
-                    newBannerUrls.push(uploadRes.secure_url);
-                    console.log('Uploaded and optimized new banner (800x800):', uploadRes.secure_url);
-                } catch (uploadError) {
-                    console.error(`Failed to upload banner file: ${file.originalname}:`, uploadError.message);
-                }
-            }
-            store.banner = newBannerUrls;
-            console.log('All new banners uploaded, optimized, and assigned to store.');
-        } else if (req.body.removeBanner === 'true') {
-            console.log('Remove banner flag detected. Removing all banners...');
-            if (store.banner && store.banner.length > 0) {
-                console.log(`Deleting ${store.banner.length} existing banners.`);
-                for (const bannerUrl of store.banner) {
-                    try {
-                        const publicId = bannerUrl.split('/').pop().split('.')[0];
-                        await cloudinary.uploader.destroy(publicId);
-                        console.log(`Deleted old banner: ${publicId}`);
-                    } catch (deleteError) {
-                        console.warn(`Failed to delete old banner ${bannerUrl}:`, deleteError.message);
-                    }
-                }
-            }
-            store.banner = [];
-            console.log('Banner field set to empty array.');
+            store.banner = [...keptBanners, ...newBannerUrls].slice(0, 3);
+            console.log(`Total banners now assigned to store: ${store.banner.length}`);
         }
 
         const updatedStore = await store.save();
@@ -211,7 +240,7 @@ router.get('/public/slug/:slug', async (req, res) => {
         const store = await Store.findOne({ 
             slug: req.params.slug,
             isActive: true 
-        }).populate('admin', 'name email').select('-publicUrlId'); // Remove sensitive fields
+        }).populate('admin', 'name email').select('-publicUrlId').lean(); // Lean for ultra-fast response
 
         if (!store) {
             return res.status(404).json({ message: 'Store not found.' });

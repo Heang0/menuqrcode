@@ -575,6 +575,23 @@ async function fetchAndRenderProducts(categoryId = null, searchTerm = null, load
         setActiveCategoryTab(activeTabId);
     }
 
+    function scrollTabToCenter(element) {
+        if (!element || !elements.categoryTabs) return;
+        const navWrap = elements.categoryTabs.closest('.category-nav-wrap') || elements.categoryTabs.parentElement;
+        if (!navWrap) return;
+        
+        const target = element.closest('li') || element;
+        const containerRect = navWrap.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+        
+        const offset = (targetRect.left - containerRect.left) - (containerRect.width / 2) + (targetRect.width / 2);
+        
+        navWrap.scrollBy({
+            left: offset,
+            behavior: 'smooth'
+        });
+    }
+
     function createCategoryTab(tabId, name, isActive) {
         const li = document.createElement('li');
         const a = document.createElement('a');
@@ -592,6 +609,9 @@ async function fetchAndRenderProducts(categoryId = null, searchTerm = null, load
             setActiveCategoryTab(tabId);
             if (elements.searchMenuInput) elements.searchMenuInput.value = '';
             if (elements.clearSearchBtn) elements.clearSearchBtn.classList.add('hidden');
+
+            scrollTabToCenter(a);
+
             await fetchAndRenderProducts(categoryId);
             
             setTimeout(() => {
@@ -629,6 +649,7 @@ async function fetchAndRenderProducts(categoryId = null, searchTerm = null, load
         const activeTab = elements.categoryTabs.querySelector(`a[href="#${tabId}"]`);
         if (activeTab) {
             activeTab.classList.add('active-chip');
+            scrollTabToCenter(activeTab);
         }
     }
 
@@ -671,15 +692,13 @@ function renderLoadMoreButton() {
     const loadMoreBtn = document.createElement('button');
     loadMoreBtn.id = 'loadMoreBtn';
     
-    const remainingProducts = state.totalProducts - state.displayedProducts.length;
-    
     loadMoreBtn.innerHTML = `
         <div class="load-more-main">
-            <span>Load More Products</span>
-            <i class="fas fa-chevron-down"></i>
+            <span>បង្ហាញបន្ថែម (Load More)</span>
+            <i class="fas fa-chevron-down text-xs"></i>
         </div>
         <div class="load-more-count">
-            (${state.displayedProducts.length} of ${state.totalProducts})
+            (${state.displayedProducts.length} / ${state.totalProducts})
         </div>
     `;
     
@@ -721,16 +740,13 @@ function renderLoadMoreButton() {
             );
 
             if (productsInCategory.length === 0) {
-                const message = document.createElement('p');
-                message.classList.add('text-gray-500', 'text-center', 'py-4');
-                message.textContent = 'No items in this category yet.';
-                section.appendChild(message);
-            } else {
-                const container = state.currentView === 'grid' ?
-                    createProductGrid(productsInCategory) :
-                    createProductList(productsInCategory);
-                section.appendChild(container);
+                return;
             }
+            
+            const container = state.currentView === 'grid' ?
+                createProductGrid(productsInCategory) :
+                createProductList(productsInCategory);
+            section.appendChild(container);
 
             elements.menuContent.appendChild(section);
         });
@@ -738,7 +754,7 @@ function renderLoadMoreButton() {
 
     function createProductGrid(products) {
         const grid = document.createElement('div');
-        grid.classList.add('grid', 'grid-cols-2', 'sm:grid-cols-2', 'md:grid-cols-3', 'lg:grid-cols-4', 'gap-2', 'p-2');
+        grid.classList.add('grid', 'grid-cols-2', 'sm:grid-cols-2', 'md:grid-cols-3', 'lg:grid-cols-4', 'gap-3', 'sm:gap-4', 'my-2');
         
         products.forEach(product => {
             grid.appendChild(createProductGridCard(product));
@@ -749,7 +765,7 @@ function renderLoadMoreButton() {
 
     function createProductList(products) {
         const list = document.createElement('div');
-        list.classList.add('divide-y', 'divide-gray-200');
+        list.classList.add('flex', 'flex-col', 'gap-2', 'my-2');
         
         products.forEach(product => {
             list.appendChild(createProductListItem(product));
@@ -760,7 +776,7 @@ function renderLoadMoreButton() {
 
     function createProductGridCard(product) {
         const card = document.createElement('div');
-        card.classList.add('bg-white', 'rounded-lg', 'shadow-sm', 'overflow-hidden', 'flex', 'flex-col', 'cursor-pointer', 'hover:shadow-md', 'transition-shadow', 'm-1', 'product-card');
+        card.classList.add('product-card');
 
         const defaultImage = `https://placehold.co/400x400/e2e8f0/64748b?text=No+Image`;
         const displayImage = getOptimizedImageUrl(getProxiedImageUrl(product.imageUrl || product.image)) || defaultImage;
@@ -769,32 +785,43 @@ function renderLoadMoreButton() {
         imgContainer.classList.add('product-image-container');
         const img = document.createElement('img');
         img.src = displayImage;
-        img.alt = product.title;
+        img.alt = product.title || 'Product';
         img.classList.add('product-image');
         img.loading = 'lazy';
+        img.decoding = 'async';
         imgContainer.appendChild(img);
         card.appendChild(imgContainer);
 
         const cardContent = document.createElement('div');
-        cardContent.classList.add('p-2', 'flex-grow', 'flex', 'flex-col', 'justify-between');
+        cardContent.classList.add('product-card-body');
 
         const title = document.createElement('h3');
-        title.classList.add('text-sm', 'font-semibold', 'text-gray-800', 'mb-1', 'line-clamp-2');
+        title.classList.add('product-card-title');
         title.textContent = product.title;
         cardContent.appendChild(title);
 
-        if (product.description) {
+        if (product.description && product.description.trim() !== '') {
             const description = document.createElement('p');
-            description.classList.add('text-gray-600', 'text-xs', 'mb-1', 'line-clamp-2', 'product-card-description');
+            description.classList.add('product-card-description');
             description.textContent = product.description;
             cardContent.appendChild(description);
         }
 
         if (product.price && product.price !== '0' && product.price !== '0.00' && product.price.trim() !== '') {
-            const price = document.createElement('p');
-            price.classList.add('text-orange-600', 'font-bold', 'text-sm');
+            const footer = document.createElement('div');
+            footer.classList.add('product-card-footer');
+
+            const price = document.createElement('span');
+            price.classList.add('product-card-price');
             price.textContent = product.price;
-            cardContent.appendChild(price);
+            footer.appendChild(price);
+
+            const btn = document.createElement('span');
+            btn.classList.add('product-card-btn');
+            btn.innerHTML = '<i class="fas fa-plus"></i>';
+            footer.appendChild(btn);
+
+            cardContent.appendChild(footer);
         }
 
         card.appendChild(cardContent);
@@ -808,18 +835,19 @@ function renderLoadMoreButton() {
 
     function createProductListItem(product) {
         const listItem = document.createElement('div');
-        listItem.classList.add('product-list-item', 'hover:bg-gray-50', 'transition-colors');
+        listItem.classList.add('product-list-item');
 
-        const defaultImage = `https://placehold.co/60x60/e2e8f0/64748b?text=No+Img`;
+        const defaultImage = `https://placehold.co/120x120/e2e8f0/64748b?text=No+Img`;
         const displayImage = getOptimizedImageUrl(getProxiedImageUrl(product.imageUrl || product.image)) || defaultImage;
 
         const imgContainer = document.createElement('div');
         imgContainer.classList.add('list-image-container');
         const img = document.createElement('img');
         img.src = displayImage;
-        img.alt = product.title;
+        img.alt = product.title || 'Product';
         img.classList.add('list-image');
         img.loading = 'lazy';
+        img.decoding = 'async';
         imgContainer.appendChild(img);
         listItem.appendChild(imgContainer);
 
@@ -827,23 +855,26 @@ function renderLoadMoreButton() {
         listContent.classList.add('list-content');
 
         const title = document.createElement('h3');
-        title.classList.add('font-semibold', 'line-clamp-1');
+        title.classList.add('list-title');
         title.textContent = product.title;
         listContent.appendChild(title);
 
-        if (product.description) {
+        if (product.description && product.description.trim() !== '') {
             const description = document.createElement('p');
-            description.classList.add('text-sm', 'line-clamp-2');
+            description.classList.add('list-desc');
             description.textContent = product.description;
             listContent.appendChild(description);
         }
         listItem.appendChild(listContent);
 
         if (product.price && product.price !== '0' && product.price !== '0.00' && product.price.trim() !== '') {
-            const price = document.createElement('p');
+            const priceWrap = document.createElement('div');
+            priceWrap.classList.add('list-price-wrap');
+            const price = document.createElement('span');
             price.classList.add('list-price');
             price.textContent = product.price;
-            listItem.appendChild(price);
+            priceWrap.appendChild(price);
+            listItem.appendChild(priceWrap);
         }
 
         listItem.addEventListener('click', () => {
@@ -1002,13 +1033,11 @@ function renderLoadMoreButton() {
 
     function updateViewToggleButtons() {
         if (state.currentView === 'grid') {
-            elements.gridViewBtn.classList.add('text-orange-600');
-            elements.listViewBtn.classList.remove('text-orange-600');
-            elements.listViewBtn.classList.add('text-gray-400');
+            elements.gridViewBtn.classList.add('active');
+            elements.listViewBtn.classList.remove('active');
         } else {
-            elements.listViewBtn.classList.add('text-orange-600');
-            elements.gridViewBtn.classList.remove('text-orange-600');
-            elements.gridViewBtn.classList.add('text-gray-400');
+            elements.listViewBtn.classList.add('active');
+            elements.gridViewBtn.classList.remove('active');
         }
     }
 

@@ -1,15 +1,16 @@
 // qr-digital-menu-system/backend/server.js
 
+const path = require('path');
+const dotenv = require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 const express = require('express');
-const dotenv = require('dotenv').config();
 const cors = require('cors');
 const connectDB = require('./config/db');
 const { connectCloudinary } = require('./config/cloudinary');
-const path = require('path');
 const helmet = require('helmet');
 const mongoSanitize = require('express-mongo-sanitize');
 const hpp = require('hpp');
 const xss = require('xss-clean');
+const zlib = require('zlib');
 
 // Import routes
 const authRoutes = require('./routes/auth');
@@ -38,6 +39,62 @@ connectDB();
 })();
 
 const app = express();
+
+// --- Performance: Compression Middleware ---
+// Compresses all text, JSON, HTML, JS, CSS responses (typically 70-85% size reduction)
+try {
+    const compression = require('compression');
+    app.use(compression());
+    console.log('⚡ Using npm compression');
+} catch (e) {
+    app.use((req, res, next) => {
+        const acceptEncoding = req.headers['accept-encoding'] || '';
+        if (!acceptEncoding.includes('gzip') && !acceptEncoding.includes('deflate')) {
+            return next();
+        }
+
+        const originalSend = res.send;
+        res.send = function (body) {
+            if (!body) return originalSend.call(this, body);
+
+            const isCompressible = typeof body === 'string' || Buffer.isBuffer(body);
+            if (!isCompressible) return originalSend.call(this, body);
+
+            const buffer = Buffer.isBuffer(body) ? body : Buffer.from(body);
+            if (buffer.length < 1024) return originalSend.call(this, body);
+
+            const contentType = res.getHeader('Content-Type') || '';
+            const shouldCompress = contentType.includes('text') ||
+                contentType.includes('json') ||
+                contentType.includes('javascript') ||
+                contentType.includes('css') ||
+                contentType.includes('xml') ||
+                !contentType;
+
+            if (!shouldCompress) return originalSend.call(this, body);
+
+            if (acceptEncoding.includes('gzip')) {
+                zlib.gzip(buffer, (err, compressed) => {
+                    if (err) return originalSend.call(this, body);
+                    res.setHeader('Content-Encoding', 'gzip');
+                    res.removeHeader('Content-Length');
+                    originalSend.call(this, compressed);
+                });
+            } else if (acceptEncoding.includes('deflate')) {
+                zlib.deflate(buffer, (err, compressed) => {
+                    if (err) return originalSend.call(this, body);
+                    res.setHeader('Content-Encoding', 'deflate');
+                    res.removeHeader('Content-Length');
+                    originalSend.call(this, compressed);
+                });
+            } else {
+                originalSend.call(this, body);
+            }
+        };
+        next();
+    });
+    console.log('⚡ Using native zlib response compression');
+}
 
 // --- Security Middleware ---
 
@@ -132,8 +189,12 @@ app.get('/index.html', (req, res) => {
     res.redirect(301, '/');
 });
 
-// Serve static assets (CSS, JS, images)
-app.use(express.static(path.join(__dirname, '../frontend')));
+// Serve static assets (CSS, JS, images) with browser caching headers for fast loading
+app.use(express.static(path.join(__dirname, '../frontend'), {
+    maxAge: process.env.NODE_ENV === 'production' ? '7d' : '1h',
+    etag: true,
+    lastModified: true
+}));
 
 // API Routes
 app.use('/api/auth', authRoutes);

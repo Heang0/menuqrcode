@@ -9,33 +9,60 @@ function getOptimizedImageUrl(url) {
     return url;
 }
 
+function getThumbnailImageUrl(url) {
+    if (!url) return url;
+    if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
+        return url.replace("/upload/", "/upload/f_auto,q_auto,w_200/");
+    }
+    return url;
+}
+
 function initializeMobileMenu() {
     const mobileMenuButton = document.getElementById('mobileMenuButton');
     const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const closeBtn = document.getElementById('sidebarCloseBtn');
     
     if (mobileMenuButton && sidebar) {
         const newButton = mobileMenuButton.cloneNode(true);
         mobileMenuButton.parentNode.replaceChild(newButton, mobileMenuButton);
         
         const freshButton = document.getElementById('mobileMenuButton');
+
+        function openSidebar() {
+            sidebar.classList.add('mobile-open');
+            if (backdrop) backdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('mobile-open');
+            if (backdrop) backdrop.classList.remove('active');
+            document.body.style.overflow = '';
+        }
         
         freshButton.addEventListener('click', function(e) {
             e.stopPropagation();
-            sidebar.classList.toggle('mobile-open');
-            
             if (sidebar.classList.contains('mobile-open')) {
-                document.body.style.overflow = 'hidden';
+                closeSidebar();
             } else {
-                document.body.style.overflow = '';
+                openSidebar();
             }
         });
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeSidebar);
+        }
+
+        if (backdrop) {
+            backdrop.addEventListener('click', closeSidebar);
+        }
         
         const sidebarLinks = sidebar.querySelectorAll('nav a, #logoutBtn');
         sidebarLinks.forEach(link => {
             link.addEventListener('click', function() {
                 if (window.innerWidth < 1024) {
-                    sidebar.classList.remove('mobile-open');
-                    document.body.style.overflow = '';
+                    closeSidebar();
                 }
             });
         });
@@ -46,15 +73,13 @@ function initializeMobileMenu() {
                 !sidebar.contains(e.target) &&
                 e.target !== freshButton && 
                 !freshButton.contains(e.target)) {
-                sidebar.classList.remove('mobile-open');
-                document.body.style.overflow = '';
+                closeSidebar();
             }
         });
         
         window.addEventListener('resize', function() {
             if (window.innerWidth >= 1024 && sidebar.classList.contains('mobile-open')) {
-                sidebar.classList.remove('mobile-open');
-                document.body.style.overflow = '';
+                closeSidebar();
             }
         });
         
@@ -71,6 +96,76 @@ let productsPerPage = 8;
 let currentStoreData = null;
 let currentStoreWallpaper = '';
 let wallpaperSelection = {};
+
+let allStoreCategories = [];
+let currentCategoryPage = 1;
+let categoriesPerPage = 10;
+let categorySearchTerm = '';
+
+function updateCategoryPaginationControls(total, page, pages) {
+    const paginationContainer = document.getElementById('categoryPaginationContainer');
+    if (!paginationContainer) return;
+    
+    if (!total || total === 0 || pages <= 1) {
+        paginationContainer.innerHTML = '';
+        return;
+    }
+    
+    const start = ((page - 1) * categoriesPerPage) + 1;
+    const end = Math.min(page * categoriesPerPage, total);
+    const pageNumbersHTML = generateCategoryPageNumbers(page, pages);
+    
+    paginationContainer.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mt-4">
+            <div class="text-xs sm:text-sm text-gray-600">
+                Showing ${start} to ${end} of ${total} categories
+            </div>
+            <div class="flex items-center space-x-1 sm:space-x-2" id="categoryPaginationButtons">
+                <button data-cat-page="${page - 1}" class="cat-pagination-btn prev-btn px-2.5 py-1 text-xs rounded border ${page <= 1 ? 'bg-gray-100 text-gray-400 cursor-not-allowed border-gray-200' : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-300'}" ${page <= 1 ? 'disabled' : ''}>
+                    Previous
+                </button>
+                ${pageNumbersHTML}
+                <button data-cat-page="${page + 1}" class="cat-pagination-btn next-btn px-2.5 py-1 text-xs rounded border ${page >= pages ? 'bg-gray-100 text-gray-400 cursor-not-allowed border-gray-200' : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-300'}" ${page >= pages ? 'disabled' : ''}>
+                    Next
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+function generateCategoryPageNumbers(currentPage, totalPages) {
+    let pages = [];
+    pages.push(1);
+    
+    let start = Math.max(2, currentPage - 1);
+    let end = Math.min(totalPages - 1, currentPage + 1);
+    
+    if (start > 2) pages.push('...');
+    
+    for (let i = start; i <= end; i++) {
+        pages.push(i);
+    }
+    
+    if (end < totalPages - 1) pages.push('...');
+    if (totalPages > 1) pages.push(totalPages);
+    
+    return pages.map(page => {
+        if (page === '...') {
+            return '<span class="px-2 py-1 text-xs text-gray-400">...</span>';
+        }
+        return `
+            <button data-cat-page="${page}" class="cat-page-btn px-2.5 py-1 text-xs rounded border ${page === currentPage ? 'bg-blue-600 text-white border-blue-600 font-semibold' : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-300'}">
+                ${page}
+            </button>
+        `;
+    }).join('');
+}
+
+function changeCategoryPage(newPage) {
+    if (newPage === currentCategoryPage) return;
+    currentCategoryPage = newPage;
+    renderCategoriesTable();
+}
 
 function updatePaginationControls(pagination) {
     const paginationContainer = document.getElementById('paginationContainer');
@@ -318,17 +413,62 @@ function getTelegramLinksData() {
     return links;
 }
 
+let currentSelectedFiles = [];
+let keptExistingBanners = [];
+
+function updateStoreLogosAndBrand(store) {
+    if (!store) return;
+    
+    const sidebarStoreLogo = document.getElementById('sidebarStoreLogo');
+    const sidebarDefaultIcon = document.getElementById('sidebarDefaultIcon');
+    const sidebarStoreName = document.getElementById('sidebarStoreName');
+    const mainHeaderStoreLogo = document.getElementById('mainHeaderStoreLogo');
+    const mobileHeaderStoreLogo = document.getElementById('mobileHeaderStoreLogo');
+    const mobileHeaderTitle = document.getElementById('mobileHeaderTitle');
+
+    if (store.name) {
+        if (sidebarStoreName) sidebarStoreName.textContent = store.name;
+        if (mobileHeaderTitle) mobileHeaderTitle.textContent = store.name;
+    }
+
+    if (store.logo && store.logo.trim() !== '') {
+        if (sidebarStoreLogo) {
+            sidebarStoreLogo.src = store.logo;
+            sidebarStoreLogo.style.display = 'block';
+        }
+        if (sidebarDefaultIcon) {
+            sidebarDefaultIcon.style.display = 'none';
+        }
+        if (mainHeaderStoreLogo) {
+            mainHeaderStoreLogo.src = store.logo;
+            mainHeaderStoreLogo.style.display = 'inline-block';
+        }
+        if (mobileHeaderStoreLogo) {
+            mobileHeaderStoreLogo.src = store.logo;
+            mobileHeaderStoreLogo.style.display = 'inline-block';
+        }
+    } else {
+        if (sidebarStoreLogo) {
+            sidebarStoreLogo.src = '';
+            sidebarStoreLogo.style.display = 'none';
+        }
+        if (sidebarDefaultIcon) {
+            sidebarDefaultIcon.style.display = 'inline-block';
+        }
+        if (mainHeaderStoreLogo) {
+            mainHeaderStoreLogo.style.display = 'none';
+        }
+        if (mobileHeaderStoreLogo) {
+            mobileHeaderStoreLogo.style.display = 'none';
+        }
+    }
+}
+
 function initializeBannerPreview() {
     const bannerInput = document.getElementById('storeBanner');
-    const currentBannersPreview = document.getElementById('currentBannersPreview');
     const removeStoreBannerCheckbox = document.getElementById('removeStoreBanner');
     
     if (!bannerInput || !removeStoreBannerCheckbox) return;
-    
-    const newBannersPreview = document.createElement('div');
-    newBannersPreview.id = 'newBannersPreview';
-    newBannersPreview.className = 'mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 hidden';
-    bannerInput.parentNode.insertBefore(newBannersPreview, currentBannersPreview);
     
     const newBannerInput = bannerInput.cloneNode(true);
     bannerInput.parentNode.replaceChild(newBannerInput, bannerInput);
@@ -339,209 +479,197 @@ function initializeBannerPreview() {
     const freshBannerInput = document.getElementById('storeBanner');
     const freshRemoveCheckbox = document.getElementById('removeStoreBanner');
     
-    let currentSelectedFiles = [];
-    
     freshRemoveCheckbox.addEventListener('change', function() {
         if (this.checked) {
+            keptExistingBanners = [];
+            currentSelectedFiles = [];
+            updateFileInput([], freshBannerInput);
+            
+            const currentBannersPreview = document.getElementById('currentBannersPreview');
             if (currentBannersPreview) {
                 currentBannersPreview.innerHTML = `
-                    <div class="text-center py-8 text-gray-500 border-2 border-dashed border-red-300 rounded-lg bg-red-50 col-span-3">
-                        <i class="fas fa-trash text-3xl mb-2 text-red-300"></i>
-                        <p class="text-sm font-medium text-red-600">All banners will be removed</p>
-                        <p class="text-xs text-red-500 mt-1">Save changes to confirm banner removal</p>
+                    <div class="text-center py-6 text-gray-500 border-2 border-dashed border-red-300 rounded-lg bg-red-50 col-span-1 sm:col-span-2 md:col-span-3">
+                        <i class="fas fa-trash text-2xl mb-1 text-red-400"></i>
+                        <p class="text-xs font-semibold text-red-600">All banners will be removed</p>
+                        <p class="text-xs text-red-500 mt-0.5">Save changes to confirm banner removal</p>
                     </div>
                 `;
             }
-            
-            const newBannersPreview = document.getElementById('newBannersPreview');
-            if (newBannersPreview) {
-                newBannersPreview.classList.add('hidden');
-            }
-            
-            currentSelectedFiles = [];
-            updateFileInput([], freshBannerInput);
         } else {
             if (currentStore && currentStore.banner && currentStore.banner.length > 0) {
-                updateCurrentBannersDisplay(currentStore.banner);
+                keptExistingBanners = [...currentStore.banner];
             } else {
-                updateCurrentBannersDisplay([]);
+                keptExistingBanners = [];
             }
+            renderUnifiedBannersPreview();
         }
     });
     
     freshBannerInput.addEventListener('change', function(e) {
         const files = Array.from(e.target.files);
-        const newBannersPreview = document.getElementById('newBannersPreview');
-        
         if (freshRemoveCheckbox.checked) {
             freshRemoveCheckbox.checked = false;
-            
-            if (currentStore && currentStore.banner && currentStore.banner.length > 0) {
-                updateCurrentBannersDisplay(currentStore.banner);
-            }
         }
         
-        currentSelectedFiles = [];
+        const totalUsed = keptExistingBanners.length + currentSelectedFiles.length;
+        const slotsLeft = Math.max(0, 3 - totalUsed);
         
-        files.forEach(file => {
-            if (currentSelectedFiles.length < 3) {
+        if (slotsLeft === 0) {
+            if (window.showMessageModal) {
+                showMessageModal('Maximum Reached', 'You already have 3 banners. Please remove one if you want to add a different banner.', false);
+            } else {
+                alert('Maximum 3 banners reached. Remove one first to add another.');
+            }
+            updateFileInput(currentSelectedFiles, freshBannerInput);
+            return;
+        }
+        
+        files.slice(0, slotsLeft).forEach(file => {
+            const exists = currentSelectedFiles.some(f => f.name === file.name && f.size === file.size);
+            if (!exists) {
                 currentSelectedFiles.push(file);
             }
         });
         
         updateFileInput(currentSelectedFiles, freshBannerInput);
-        
-        if (currentSelectedFiles.length > 0) {
-            newBannersPreview.classList.remove('hidden');
-            
-            if (currentBannersPreview) {
-                currentBannersPreview.classList.add('hidden');
-            }
-            
-            renderNewBannersPreview(currentSelectedFiles, newBannersPreview, currentBannersPreview);
-        } else {
-            newBannersPreview.classList.add('hidden');
-            if (currentBannersPreview && !freshRemoveCheckbox.checked) {
-                if (currentStore && currentStore.banner && currentStore.banner.length > 0) {
-                    currentBannersPreview.classList.remove('hidden');
-                }
-            }
-        }
+        renderUnifiedBannersPreview();
     });
 }
 
 function updateFileInput(files, fileInput) {
+    if (!fileInput) return;
     const dataTransfer = new DataTransfer();
-    
     files.forEach(file => {
         dataTransfer.items.add(file);
     });
-    
     fileInput.files = dataTransfer.files;
 }
 
-function renderNewBannersPreview(files, newBannersPreview, currentBannersPreview) {
-    newBannersPreview.innerHTML = '';
+function renderUnifiedBannersPreview() {
+    const currentBannersPreview = document.getElementById('currentBannersPreview');
+    const removeBannerContainer = document.getElementById('removeBannerContainer');
+    const bannerInput = document.getElementById('storeBanner');
     
-    files.forEach((file, index) => {
-        if (file.type.startsWith('image/')) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const previewDiv = document.createElement('div');
-                previewDiv.className = 'banner-preview relative group';
-                previewDiv.innerHTML = `
-                    <div class="relative overflow-hidden rounded-lg border-2 border-dashed border-blue-300 bg-gray-50 h-32">
-                        <img src="${e.target.result}" alt="New Banner ${index + 1}" 
-                             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"></div>
-                        <div class="absolute top-2 right-2">
-                            <button type="button" class="remove-banner-preview bg-red-500 hover:bg-red-600 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center transition duration-200 opacity-0 group-hover:opacity-100"
-                                    data-file-index="${index}">
-                                ×
-                            </button>
-                        </div>
-                        <div class="absolute bottom-2 left-2 bg-black bg-opacity-50 text-white text-xs px-2 py-1 rounded">
-                            New ${index + 1}
-                        </div>
-                        <div class="absolute top-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded max-w-[80%] truncate">
-                            ${file.name.length > 15 ? file.name.substring(0, 12) + '...' : file.name}
-                        </div>
-                    </div>
-                `;
-                newBannersPreview.appendChild(previewDiv);
-                
-                const removeBtn = previewDiv.querySelector('.remove-banner-preview');
-                removeBtn.addEventListener('click', function() {
-                    const fileIndex = parseInt(this.dataset.fileIndex);
-                    removeBannerFromSelection(fileIndex);
-                });
-            };
-            reader.readAsDataURL(file);
-        }
+    if (!currentBannersPreview) return;
+    currentBannersPreview.innerHTML = '';
+    
+    const totalCount = keptExistingBanners.length + currentSelectedFiles.length;
+    
+    if (totalCount === 0) {
+        currentBannersPreview.innerHTML = `
+            <div class="text-center py-6 text-gray-500 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 col-span-1 sm:col-span-2 md:col-span-3">
+                <i class="fas fa-image text-2xl mb-1 text-gray-300"></i>
+                <p class="text-xs font-semibold">No banners uploaded</p>
+                <p class="text-xs text-gray-400">Upload up to 3 banners to display on your menu</p>
+            </div>
+        `;
+        if (removeBannerContainer) removeBannerContainer.style.display = 'none';
+        return;
+    }
+    
+    if (removeBannerContainer) {
+        removeBannerContainer.style.display = 'block';
+    }
+    
+    // 1. Render kept existing banners
+    keptExistingBanners.forEach((url, index) => {
+        const bannerDiv = document.createElement('div');
+        bannerDiv.className = 'relative group banner-preview';
+        bannerDiv.innerHTML = `
+            <div class="relative overflow-hidden rounded-lg border-2 border-gray-200 bg-white h-32">
+                <img src="${getOptimizedImageUrl(url)}" alt="Banner ${index + 1}" 
+                     class="w-full h-full object-cover rounded-lg transition-transform duration-300 group-hover:scale-105">
+                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"></div>
+                <div class="absolute top-2 right-2">
+                    <button type="button" class="remove-existing-banner bg-red-500 hover:bg-red-600 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center shadow-md transition duration-200 cursor-pointer"
+                            data-index="${index}" title="Delete this banner">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                <div class="absolute bottom-2 left-2 bg-black bg-opacity-70 text-white text-xs px-2 py-0.5 rounded font-bold">
+                    Banner ${index + 1}
+                </div>
+                <div class="absolute top-2 left-2 bg-gray-700 bg-opacity-80 text-white text-[10px] px-1.5 py-0.5 rounded font-medium">
+                    Saved
+                </div>
+            </div>
+        `;
+        currentBannersPreview.appendChild(bannerDiv);
+        
+        const removeBtn = bannerDiv.querySelector('.remove-existing-banner');
+        removeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const idx = parseInt(this.dataset.index);
+            keptExistingBanners.splice(idx, 1);
+            renderUnifiedBannersPreview();
+        });
     });
     
+    // 2. Render newly selected files
+    currentSelectedFiles.forEach((file, index) => {
+        const previewDiv = document.createElement('div');
+        previewDiv.className = 'relative group banner-preview';
+        const displayIndex = keptExistingBanners.length + index + 1;
+        previewDiv.innerHTML = `
+            <div class="relative overflow-hidden rounded-lg border-2 border-dashed border-blue-400 bg-gray-50 h-32 flex items-center justify-center">
+                <img src="" alt="New Banner ${displayIndex}" 
+                     class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"></div>
+                <div class="absolute top-2 right-2">
+                    <button type="button" class="remove-new-banner bg-red-500 hover:bg-red-600 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center shadow-md transition duration-200 cursor-pointer"
+                            data-index="${index}" title="Remove this new banner">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                <div class="absolute bottom-2 left-2 bg-black bg-opacity-70 text-white text-xs px-2 py-0.5 rounded font-bold">
+                    Banner ${displayIndex}
+                </div>
+                <div class="absolute top-2 left-2 bg-blue-600 text-white text-[10px] px-1.5 py-0.5 rounded font-medium truncate max-w-[65%]">
+                    New: ${file.name}
+                </div>
+            </div>
+        `;
+        currentBannersPreview.appendChild(previewDiv);
+        
+        const img = previewDiv.querySelector('img');
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        
+        const removeBtn = previewDiv.querySelector('.remove-new-banner');
+        removeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const idx = parseInt(this.dataset.index);
+            currentSelectedFiles.splice(idx, 1);
+            updateFileInput(currentSelectedFiles, bannerInput);
+            renderUnifiedBannersPreview();
+        });
+    });
+    
+    // 3. Counter banner status indicator
     const counterDiv = document.createElement('div');
-    counterDiv.className = 'col-span-3 text-center text-sm text-gray-600 mt-2';
+    counterDiv.className = 'col-span-1 sm:col-span-2 md:col-span-3 text-center text-xs text-gray-600 mt-2 flex items-center justify-center gap-2';
+    const slotsAvailable = 3 - totalCount;
     counterDiv.innerHTML = `
-        <p><strong>${files.length} of 3 banners selected</strong></p>
-        ${files.length < 3 ? 
-            '<p class="text-xs text-green-600 mt-1">You can add more banners</p>' : 
-            '<p class="text-xs text-red-600 mt-1">Maximum 3 banners reached</p>'
+        <span class="font-bold text-blue-600">${totalCount} of 3 banners used</span>
+        ${slotsAvailable > 0 ? 
+            `<span class="text-green-600 font-medium">(You can add ${slotsAvailable} more banner${slotsAvailable > 1 ? 's' : ''})</span>` : 
+            `<span class="text-amber-600 font-semibold">(Maximum 3 banners reached)</span>`
         }
     `;
-    newBannersPreview.appendChild(counterDiv);
-}
-
-function removeBannerFromSelection(fileIndex) {
-    const bannerInput = document.getElementById('storeBanner');
-    const newBannersPreview = document.getElementById('newBannersPreview');
-    const currentBannersPreview = document.getElementById('currentBannersPreview');
-    const removeStoreBannerCheckbox = document.getElementById('removeStoreBanner');
-    
-    const currentFiles = Array.from(bannerInput.files);
-    
-    if (fileIndex >= 0 && fileIndex < currentFiles.length) {
-        currentFiles.splice(fileIndex, 1);
-        
-        updateFileInput(currentFiles, bannerInput);
-        
-        currentSelectedFiles = currentFiles;
-        
-        if (currentFiles.length > 0) {
-            renderNewBannersPreview(currentFiles, newBannersPreview, currentBannersPreview);
-        } else {
-            newBannersPreview.classList.add('hidden');
-            if (currentBannersPreview && !removeStoreBannerCheckbox.checked) {
-                if (currentStore && currentStore.banner && currentStore.banner.length > 0) {
-                    currentBannersPreview.classList.remove('hidden');
-                }
-            }
-        }
-    }
+    currentBannersPreview.appendChild(counterDiv);
 }
 
 function updateCurrentBannersDisplay(banners) {
-    const currentBannersPreview = document.getElementById('currentBannersPreview');
-    const removeBannerContainer = document.getElementById('removeBannerContainer');
-    const removeStoreBannerCheckbox = document.getElementById('removeStoreBanner');
-    
-    if (!currentBannersPreview || !removeBannerContainer) return;
-    
-    currentBannersPreview.innerHTML = '';
-    
-    if (removeStoreBannerCheckbox) {
-        removeStoreBannerCheckbox.checked = false;
-    }
-    
-    if (Array.isArray(banners) && banners.length > 0) {
-        banners.forEach((url, index) => {
-            const bannerDiv = document.createElement('div');
-            bannerDiv.className = 'relative group banner-preview';
-            bannerDiv.innerHTML = `
-                <div class="relative overflow-hidden rounded-lg border-2 border-gray-200 bg-white h-32">
-                    <img src="${url}" alt="Current Banner ${index + 1}" 
-                         class="w-full h-full object-cover rounded-lg transition-transform duration-300 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"></div>
-                    <div class="absolute bottom-2 left-2 bg-black bg-opacity-50 text-white text-xs px-2 py-1 rounded">
-                        Banner ${index + 1}
-                    </div>
-                </div>
-            `;
-            currentBannersPreview.appendChild(bannerDiv);
-        });
-        
-        removeBannerContainer.style.display = 'block';
-        
-    } else {
-        currentBannersPreview.innerHTML = `
-            <div class="text-center py-8 text-gray-500 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 col-span-3">
-                <i class="fas fa-image text-3xl mb-2 text-gray-300"></i>
-                <p class="text-sm font-medium">No banners uploaded</p>
-                <p class="text-xs text-gray-400 mt-1">Upload up to 3 banners to display here</p>
-            </div>
-        `;
-        removeBannerContainer.style.display = 'none';
-    }
+    keptExistingBanners = Array.isArray(banners) ? [...banners] : [];
+    currentSelectedFiles = [];
+    const bannerInput = document.getElementById('storeBanner');
+    if (bannerInput) updateFileInput([], bannerInput);
+    renderUnifiedBannersPreview();
 }
 
 function setActiveUserForAdminPage() {
@@ -1071,6 +1199,8 @@ async function fetchStoreDetails() {
                 removeStoreLogoCheckbox.checked = false;
             }
 
+            updateStoreLogosAndBrand(currentStore);
+
             if (currentBannersPreview && removeBannerContainer) {
                 updateCurrentBannersDisplay(currentStore.banner || []);
             }
@@ -1126,82 +1256,132 @@ async function fetchStoreDetails() {
     }
 }
 
+function renderCategoriesTable() {
+    const categoryListTableBody = document.getElementById('categoryList');
+    if (!categoryListTableBody) return;
+
+    const filtered = allStoreCategories.filter(cat => {
+        if (!categorySearchTerm) return true;
+        return cat && cat.name && cat.name.toLowerCase().includes(categorySearchTerm.toLowerCase());
+    });
+
+    const total = filtered.length;
+    const pages = Math.ceil(total / categoriesPerPage) || 1;
+
+    if (currentCategoryPage > pages) currentCategoryPage = pages;
+    if (currentCategoryPage < 1) currentCategoryPage = 1;
+
+    categoryListTableBody.innerHTML = '';
+
+    if (total === 0) {
+        if (categorySearchTerm) {
+            categoryListTableBody.innerHTML = `<tr><td colspan="2" class="text-center py-4 text-gray-500">No categories found matching "${categorySearchTerm}".</td></tr>`;
+        } else {
+            categoryListTableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-gray-500">No categories added yet.</td></tr>';
+        }
+        updateCategoryPaginationControls(0, 1, 1);
+        return;
+    }
+
+    const startIndex = (currentCategoryPage - 1) * categoriesPerPage;
+    const endIndex = Math.min(startIndex + categoriesPerPage, total);
+    const pageCategories = filtered.slice(startIndex, endIndex);
+
+    pageCategories.forEach(category => {
+        const row = categoryListTableBody.insertRow();
+        row.innerHTML = `
+            <td class="py-2.5 px-4 border-b border-gray-200 font-medium text-gray-800">${category.name}</td>
+            <td class="py-2.5 px-4 border-b border-gray-200">
+                <button data-id="${category._id}" data-name="${category.name}" class="edit-category-btn bg-yellow-500 hover:bg-yellow-600 text-white text-xs font-bold py-1 px-2.5 rounded mr-2 transition duration-200">Edit</button>
+                <button data-id="${category._id}" class="delete-category-btn bg-red-600 hover:bg-red-700 text-white text-xs font-bold py-1 px-2.5 rounded transition duration-200">Delete</button>
+            </td>
+        `;
+    });
+
+    categoryListTableBody.querySelectorAll('.edit-category-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+            openEditCategoryModal(e.target.dataset.id, e.target.dataset.name);
+        });
+    });
+
+    categoryListTableBody.querySelectorAll('.delete-category-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const categoryIdToDelete = e.target.dataset.id;
+            const categoryName = e.target.closest('tr').querySelector('td:first-child').textContent;
+            
+            showConfirmationModal(
+                'Confirm Deletion',
+                `Are you sure you want to delete the category "${categoryName}"? Products in this category will become uncategorized.`,
+                () => deleteCategory(categoryIdToDelete)
+            );
+        });
+    });
+
+    updateCategoryPaginationControls(total, currentCategoryPage, pages);
+}
+
 async function fetchCategories() {
     const categoryListTableBody = document.getElementById('categoryList');
     const productCategorySelect = document.getElementById('productCategory');
     const editProductCategorySelect = document.getElementById('editProductCategory');
     const productFilterCategorySelect = document.getElementById('productFilterCategory');
 
-    categoryListTableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-gray-500">Loading categories...</td></tr>';
+    if (categoryListTableBody && allStoreCategories.length === 0) {
+        categoryListTableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-gray-500">Loading categories...</td></tr>';
+    }
+    
     try {
         const categories = await apiRequest('/categories/my-store', 'GET', null, true);
+        allStoreCategories = Array.isArray(categories) ? categories : [];
 
-        categoryListTableBody.innerHTML = '';
-
-        productCategorySelect.innerHTML = '<option value="">Select a Category</option>';
-        editProductCategorySelect.innerHTML = '';
-        productFilterCategorySelect.innerHTML = '<option value="all">All Categories</option>';
-
-        productCategorySelect.disabled = false;
-        editProductCategorySelect.disabled = false;
-        productFilterCategorySelect.disabled = false;
-
-        if (categories.length === 0) {
-            categoryListTableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-gray-500">No categories added yet.</td></tr>';
-            return;
+        if (productCategorySelect) {
+            productCategorySelect.innerHTML = '<option value="">Select a Category</option>';
+            productCategorySelect.disabled = false;
+        }
+        if (editProductCategorySelect) {
+            editProductCategorySelect.innerHTML = '';
+            editProductCategorySelect.disabled = false;
+        }
+        if (productFilterCategorySelect) {
+            productFilterCategorySelect.innerHTML = '<option value="all">All Categories</option>';
+            productFilterCategorySelect.disabled = false;
         }
 
-        categories.forEach(category => {
-            const row = categoryListTableBody.insertRow();
-            row.innerHTML = `
-                <td class="py-2 px-4 border-b border-gray-200">${category.name}</td>
-                <td class="py-2 px-4 border-b border-gray-200">
-                    <button data-id="${category._id}" data-name="${category.name}" class="edit-category-btn bg-yellow-500 hover:bg-yellow-600 text-white text-xs font-bold py-1 px-2 rounded mr-2 transition duration-300">Edit</button>
-                    <button data-id="${category._id}" class="delete-category-btn bg-red-600 hover:bg-red-700 text-white text-xs font-bold py-1 px-2 rounded transition duration-300">Delete</button>
-                </td>
-            `;
+        allStoreCategories.forEach(category => {
+            if (productCategorySelect) {
+                const optionAdd = document.createElement('option');
+                optionAdd.value = category._id;
+                optionAdd.textContent = category.name;
+                productCategorySelect.appendChild(optionAdd);
+            }
 
-            const optionAdd = document.createElement('option');
-            optionAdd.value = category._id;
-            optionAdd.textContent = category.name;
-            productCategorySelect.appendChild(optionAdd);
+            if (editProductCategorySelect) {
+                const optionEdit = document.createElement('option');
+                optionEdit.value = category._id;
+                optionEdit.textContent = category.name;
+                editProductCategorySelect.appendChild(optionEdit);
+            }
 
-            const optionEdit = document.createElement('option');
-            optionEdit.value = category._id;
-            optionEdit.textContent = category.name;
-            editProductCategorySelect.appendChild(optionEdit);
-
-            const optionFilter = document.createElement('option');
-            optionFilter.value = category._id;
-            optionFilter.textContent = category.name;
-            productFilterCategorySelect.appendChild(optionFilter);
+            if (productFilterCategorySelect) {
+                const optionFilter = document.createElement('option');
+                optionFilter.value = category._id;
+                optionFilter.textContent = category.name;
+                productFilterCategorySelect.appendChild(optionFilter);
+            }
         });
 
-        const currentFilterValue = productFilterCategorySelect.dataset.currentFilter || 'all';
-        productFilterCategorySelect.value = currentFilterValue;
+        if (productFilterCategorySelect) {
+            const currentFilterValue = productFilterCategorySelect.dataset.currentFilter || 'all';
+            productFilterCategorySelect.value = currentFilterValue;
+        }
 
-        document.querySelectorAll('.edit-category-btn').forEach(button => {
-            button.addEventListener('click', (e) => {
-                openEditCategoryModal(e.target.dataset.id, e.target.dataset.name);
-            });
-        });
-
-        document.querySelectorAll('.delete-category-btn').forEach(button => {
-            button.addEventListener('click', (e) => {
-                const categoryIdToDelete = e.target.dataset.id;
-                const categoryName = e.target.closest('tr').querySelector('td:first-child').textContent;
-                
-                showConfirmationModal(
-                    'Confirm Deletion',
-                    `Are you sure you want to delete the category "${categoryName}"? Products in this category will become uncategorized.`,
-                    () => deleteCategory(categoryIdToDelete)
-                );
-            });
-        });
+        renderCategoriesTable();
 
     } catch (error) {
         showMessageModal('Error', `Error fetching categories: ${error.message}`, true);
-        categoryListTableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-gray-500">Failed to load categories.</td></tr>';
+        if (categoryListTableBody) {
+            categoryListTableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-gray-500">Failed to load categories.</td></tr>';
+        }
     }
 }
 
@@ -1294,6 +1474,12 @@ function showSection(sectionId) {
     const targetSection = document.getElementById(sectionId);
     if (targetSection) {
         targetSection.classList.remove('hidden');
+        const mainArea = document.querySelector('.main-area');
+        if (mainArea) {
+            mainArea.scrollTop = 0;
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     }
 }
 
@@ -1327,7 +1513,7 @@ function renderProductsTable(products) {
                      data-price="${product.price || ''}"
                      data-category-id="${product.category ? product.category._id : ''}"
                      data-is-available="${product.isAvailable !== false}">
-                    <img src="${displayImage}" alt="${product.title}" class="product-list-image">
+                    <img src="${getThumbnailImageUrl(displayImage)}" alt="${product.title}" class="product-list-image">
                 </div>
             </td>
             <td class="py-2 px-4 border-b border-gray-200">${product.title}</td>
@@ -1508,6 +1694,11 @@ async function updateDashboardOverview() {
             }
         });
 
+        const categoryCountBadge = document.getElementById('categoryCountBadge');
+        if (categoryCountBadge) {
+            categoryCountBadge.textContent = `${categories.length} Categories`;
+        }
+
         if (categoryProductCountsList) {
             categoryProductCountsList.innerHTML = '';
             if (categories.length === 0) {
@@ -1517,10 +1708,10 @@ async function updateDashboardOverview() {
                     if (cat && cat._id && cat.name) {
                         const count = categoryCounts[cat._id] ? categoryCounts[cat._id].count : 0;
                         const li = document.createElement('li');
-                        li.classList.add('flex', 'justify-between', 'items-center', 'py-1');
+                        li.classList.add('flex', 'justify-between', 'items-center');
                         li.innerHTML = `
-                            <span>${cat.name}:</span>
-                            <span class="font-bold">${count}</span>
+                            <span class="truncate pr-2">${cat.name}</span>
+                            <span class="font-bold bg-white/20 text-white text-xs px-2.5 py-0.5 rounded-full shrink-0">${count}</span>
                         `;
                         categoryProductCountsList.appendChild(li);
                     }
@@ -1727,9 +1918,12 @@ function initializeEventListeners() {
         const targetSection = document.getElementById(sectionId);
         if (targetSection) {
             targetSection.classList.remove('hidden');
-            setTimeout(() => {
-                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 50);
+            const mainArea = document.querySelector('.main-area');
+            if (mainArea) {
+                mainArea.scrollTop = 0;
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         }
     }
 
@@ -1796,11 +1990,21 @@ function initializeEventListeners() {
                 formData.append('removeLogo', 'true');
             }
 
-            if (storeBannerInput.files.length > 0) {
+            // Append kept existing banners list (so existing banners aren't deleted when adding new ones)
+            formData.append('keptBanners', JSON.stringify(keptExistingBanners));
+
+            // Append newly selected banner files
+            if (currentSelectedFiles.length > 0) {
+                for (let i = 0; i < currentSelectedFiles.length; i++) {
+                    formData.append('banner', currentSelectedFiles[i]);
+                }
+            } else if (storeBannerInput.files.length > 0) {
                 for (let i = 0; i < storeBannerInput.files.length; i++) {
                     formData.append('banner', storeBannerInput.files[i]);
                 }
-            } else if (removeStoreBannerCheckbox.checked) {
+            }
+
+            if (removeStoreBannerCheckbox.checked && keptExistingBanners.length === 0 && currentSelectedFiles.length === 0) {
                 formData.append('removeBanner', 'true');
             }
 
@@ -1812,6 +2016,7 @@ function initializeEventListeners() {
                 
                 currentStore = updatedStore;
                 updateCurrentBannersDisplay(updatedStore.banner || []);
+                updateStoreLogosAndBrand(updatedStore);
                 
             } catch (error) {
                 showMessageModal('Error', `Error updating store: ${error.message}`, true);
@@ -1869,6 +2074,10 @@ function initializeEventListeners() {
                 await apiRequest('/categories', 'POST', { name }, true);
                 showMessageModal('Success', 'Category added successfully!', false);
                 categoryNameInput.value = '';
+                const categorySearchInput = document.getElementById('categorySearchInput');
+                if (categorySearchInput) categorySearchInput.value = '';
+                categorySearchTerm = '';
+                currentCategoryPage = 1;
                 await fetchCategories();
                 await fetchProductsForDisplay();
                 updateDashboardOverview();
@@ -2136,6 +2345,28 @@ function initializeEventListeners() {
         });
     }
 
+    const categorySearchInput = document.getElementById('categorySearchInput');
+    if (categorySearchInput) {
+        categorySearchInput.addEventListener('input', () => {
+            categorySearchTerm = categorySearchInput.value.trim();
+            currentCategoryPage = 1;
+            renderCategoriesTable();
+        });
+    }
+
+    const categoryPaginationContainer = document.getElementById('categoryPaginationContainer');
+    if (categoryPaginationContainer) {
+        categoryPaginationContainer.addEventListener('click', (e) => {
+            const pageBtn = e.target.closest('[data-cat-page]');
+            if (pageBtn && !pageBtn.disabled) {
+                const newPage = parseInt(pageBtn.dataset.catPage);
+                if (!isNaN(newPage) && newPage !== currentCategoryPage) {
+                    changeCategoryPage(newPage);
+                }
+            }
+        });
+    }
+
     const closeProductImagePopupBtn = document.getElementById('closeProductImagePopupBtn');
     if (closeProductImagePopupBtn) {
         closeProductImagePopupBtn.addEventListener('click', closeProductImagePopup);
@@ -2267,3 +2498,5 @@ window.removeCurrentWallpaper = removeCurrentWallpaper;
 window.loadAvailableWallpapers = loadAvailableWallpapers;
 window.initializeMobileMenu = initializeMobileMenu;
 window.updateCurrentBannersDisplay = updateCurrentBannersDisplay;
+window.changeCategoryPage = changeCategoryPage;
+window.renderCategoriesTable = renderCategoriesTable;

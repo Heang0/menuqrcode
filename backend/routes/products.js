@@ -259,12 +259,13 @@ router.get('/public-store/slug/:slug', async (req, res) => {
             ];
         }
 
-        // ADD PAGINATION TO QUERY
+        // ADD PAGINATION TO QUERY WITH LEAN FOR MAXIMUM SPEED
         const products = await Product.find(filter)
             .populate('category', 'name')
             .sort('title')
             .skip(skip)
-            .limit(parseInt(limit));
+            .limit(parseInt(limit))
+            .lean();
 
         const total = await Product.countDocuments(filter);
 

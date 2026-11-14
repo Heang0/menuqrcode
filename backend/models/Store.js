@@ -353,7 +353,10 @@ storeSchema.pre('save', function (next) {
     if (this.banner && Array.isArray(this.banner)) {
         this.banner = this.banner.map(url => {
             if (url && url.trim() !== '' && !url.startsWith('http')) {
-                return `https://${url}`;
+                url = `https://${url}`;
+            }
+            if (url && url.includes('res.cloudinary.com') && url.includes('/upload/') && !url.includes('f_auto')) {
+                url = url.replace('/upload/', '/upload/f_auto,q_auto,w_800/');
             }
             return url && url.trim() !== '' ? url : null;
         }).filter(url => url);

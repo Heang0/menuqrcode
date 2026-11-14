@@ -1,4 +1,5 @@
-// backend/routes/wallpapers.js
+// qr-digital-menu-system/backend/routes/wallpapers.js
+
 const express = require('express');
 const router = express.Router();
 const Wallpaper = require('../models/Wallpaper');
@@ -7,171 +8,146 @@ const { protect, authorizeRoles } = require('../middleware/authMiddleware');
 const cloudinary = require('cloudinary').v2;
 const multer = require('multer');
 
-// Set up Multer for memory storage
 const storage = multer.memoryStorage();
 const upload = multer({
     storage: storage,
-    limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+    limits: {
+        fileSize: 10 * 1024 * 1024, // 10MB
+        files: 1
+    },
     fileFilter: (req, file, cb) => {
-        if (file.mimetype.startsWith('image/')) {
-            cb(null, true);
-        } else {
-            cb(new Error('Only image files are allowed!'), false);
+        if (!file.mimetype.startsWith('image/')) {
+            return cb(new Error('Only image files are allowed!'), false);
         }
+        cb(null, true);
     }
 });
 
-// Superadmin only middleware
-const superadminOnly = (req, res, next) => {
-    if (req.user && req.user.role === 'superadmin') {
-        next();
-    } else {
-        res.status(403).json({ message: 'Access denied. Superadmin only.' });
+// Helper for Cloudinary delete
+const deleteFromCloudinary = async (url) => {
+    try {
+        if (!url || !url.includes('cloudinary.com')) return;
+        const regex = /\/upload\/(?:v\d+\/)?([^\.]+)/;
+        const match = url.match(regex);
+        if (match && match[1]) {
+            await cloudinary.uploader.destroy(match[1]);
+        }
+    } catch (err) {
+        console.error('Cloudinary delete error:', err);
     }
 };
 
-// @desc    Upload a new wallpaper (Superadmin only)
-// @route   POST /api/wallpapers
-// @access  Private (Superadmin only)
-router.post('/', protect, superadminOnly, upload.single('wallpaper'), async (req, res) => {
-    try {
-        // Check if file is provided
-        if (!req.file) {
-            return res.status(400).json({ message: 'Please upload a wallpaper image' });
-        }
-
-        // Check current wallpaper count (max 3)
-        const currentCount = await Wallpaper.countDocuments({ uploadedBy: req.user._id });
-        if (currentCount >= 3) {
-            return res.status(400).json({ 
-                message: 'Maximum limit reached. You can only upload up to 3 wallpapers.' 
-            });
-        }
-
-        const { name } = req.body;
-        if (!name || name.trim() === '') {
-            return res.status(400).json({ message: 'Wallpaper name is required' });
-        }
-
-        // Upload to Cloudinary
-        const uploadResult = await cloudinary.uploader.upload(
-            `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`,
-            {
-                folder: 'ysgstore/wallpapers',
-                resource_type: 'image',
-                transformation: [
-                    {
-                        width: 1920,
-                        height: 1080,
-                        crop: 'limit',
-                        quality: 'auto:good',
-                        fetch_format: 'auto'
-                    }
-                ]
-            }
-        );
-
-        // Create wallpaper record
-        const wallpaper = new Wallpaper({
-            name: name.trim(),
-            imageUrl: uploadResult.secure_url,
-            publicId: uploadResult.public_id,
-            uploadedBy: req.user._id
-        });
-
-        await wallpaper.save();
-        
-        // Populate uploader info for response
-        await wallpaper.populate('uploadedBy', 'name email');
-
-        res.status(201).json({
-            message: 'Wallpaper uploaded successfully',
-            wallpaper: wallpaper
-        });
-
-    } catch (error) {
-        console.error('Error uploading wallpaper:', error);
-        
-        if (error.message.includes('File size too large')) {
-            return res.status(400).json({ message: 'File size too large. Maximum size is 5MB.' });
-        }
-        
-        if (error.message.includes('image files')) {
-            return res.status(400).json({ message: 'Only image files are allowed.' });
-        }
-        
-        res.status(500).json({ message: error.message || 'Server error during wallpaper upload' });
-    }
-});
-
-// @desc    Get all wallpapers (for admin selection)
+// @desc    Get all wallpapers
 // @route   GET /api/wallpapers
 // @access  Private (Admin & Superadmin)
 router.get('/', protect, authorizeRoles('admin', 'superadmin'), async (req, res) => {
     try {
-        // Allow both admin and superadmin to see all wallpapers
         const wallpapers = await Wallpaper.getAllWithUploader();
-        
         res.json({
-            wallpapers,
+            success: true,
+            wallpapers: wallpapers,
             total: wallpapers.length
         });
     } catch (error) {
         console.error('Error fetching wallpapers:', error);
-        res.status(500).json({ message: error.message });
+        res.status(500).json({ success: false, message: error.message });
     }
 });
 
-// @desc    Delete a wallpaper (Superadmin only)
+// @desc    Get wallpaper count
+// @route   GET /api/wallpapers/count/my-wallpapers
+// @access  Private (Superadmin)
+router.get('/count/my-wallpapers', protect, authorizeRoles('superadmin'), async (req, res) => {
+    try {
+        const count = await Wallpaper.countDocuments();
+        const maxLimit = 30;
+        res.json({
+            success: true,
+            count,
+            maxLimit
+        });
+    } catch (error) {
+        console.error('Error getting wallpaper count:', error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+});
+
+// @desc    Upload new wallpaper
+// @route   POST /api/wallpapers
+// @access  Private (Superadmin)
+router.post('/', protect, authorizeRoles('superadmin'), upload.single('wallpaper'), async (req, res) => {
+    try {
+        const { name } = req.body;
+        if (!name || !name.trim()) {
+            return res.status(400).json({ success: false, message: 'Wallpaper name is required' });
+        }
+
+        if (!req.file) {
+            return res.status(400).json({ success: false, message: 'Wallpaper image is required' });
+        }
+
+        // Upload to Cloudinary using buffer stream
+        const uploadResult = await new Promise((resolve, reject) => {
+            const stream = cloudinary.uploader.upload_stream(
+                {
+                    folder: 'menu_wallpapers',
+                    transformation: [{ quality: 'auto', fetch_format: 'auto' }]
+                },
+                (error, result) => {
+                    if (error) reject(error);
+                    else resolve(result);
+                }
+            );
+            stream.end(req.file.buffer);
+        });
+
+        const wallpaper = await Wallpaper.create({
+            name: name.trim(),
+            imageUrl: uploadResult.secure_url,
+            uploadedBy: req.user._id
+        });
+
+        await wallpaper.populate('uploadedBy', 'name email role');
+
+        res.status(201).json({
+            success: true,
+            message: 'Wallpaper uploaded successfully',
+            wallpaper
+        });
+    } catch (error) {
+        console.error('Error uploading wallpaper:', error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+});
+
+// @desc    Delete wallpaper
 // @route   DELETE /api/wallpapers/:id
-// @access  Private (Superadmin only)
-router.delete('/:id', protect, superadminOnly, async (req, res) => {
+// @access  Private (Superadmin)
+router.delete('/:id', protect, authorizeRoles('superadmin'), async (req, res) => {
     try {
         const wallpaper = await Wallpaper.findById(req.params.id);
-        
         if (!wallpaper) {
-            return res.status(404).json({ message: 'Wallpaper not found' });
+            return res.status(404).json({ success: false, message: 'Wallpaper not found' });
         }
 
-        // Check if the current user is the uploader
-        if (wallpaper.uploadedBy.toString() !== req.user._id.toString()) {
-            return res.status(403).json({ 
-                message: 'Not authorized to delete this wallpaper' 
-            });
-        }
+        // Remove from Cloudinary
+        await deleteFromCloudinary(wallpaper.imageUrl);
 
-        // Delete from Cloudinary
-        await cloudinary.uploader.destroy(wallpaper.publicId);
+        // Remove from any store using this wallpaper
+        await Store.updateMany(
+            { wallpaperUrl: wallpaper.imageUrl },
+            { $set: { wallpaperUrl: '' } }
+        );
 
-        // Delete from database
-        await Wallpaper.findByIdAndDelete(req.params.id);
+        await wallpaper.deleteOne();
 
-        res.json({ 
-            message: 'Wallpaper deleted successfully',
-            deletedId: req.params.id
+        res.json({
+            success: true,
+            message: 'Wallpaper deleted successfully'
         });
-
     } catch (error) {
         console.error('Error deleting wallpaper:', error);
-        res.status(500).json({ message: error.message });
-    }
-});
-
-// @desc    Get wallpaper count for current superadmin
-// @route   GET /api/wallpapers/count/my-wallpapers
-// @access  Private (Superadmin only)
-router.get('/count/my-wallpapers', protect, superadminOnly, async (req, res) => {
-    try {
-        const count = await Wallpaper.countByUser(req.user._id);
-        
-        res.json({
-            count,
-            maxLimit: 3,
-            remaining: Math.max(0, 3 - count)
-        });
-    } catch (error) {
-        console.error('Error counting wallpapers:', error);
-        res.status(500).json({ message: error.message });
+        res.status(500).json({ success: false, message: error.message });
     }
 });
 
