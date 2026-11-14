@@ -510,19 +510,18 @@ router.get('/store/slug/:slug', categoryLimiter, async (req, res) => {
             return res.status(404).json({ message: 'Store not found' });
         }
 
-        const allCategories = await Category.find({ 
-            store: store._id
-        })
-        .select('name order _id isActive')
-        .sort('order name')
-        .lean();
-
-        // Find categories that have at least one active product in this store
+        // Query categories and products concurrently in parallel
         const Product = require('../models/Product');
-        const categoriesWithProducts = await Product.distinct('category', {
-            store: store._id,
-            isAvailable: true
-        });
+        const [allCategories, categoriesWithProducts] = await Promise.all([
+            Category.find({ store: store._id })
+                .select('name order _id isActive')
+                .sort('order name')
+                .lean(),
+            Product.distinct('category', {
+                store: store._id,
+                isAvailable: true
+            })
+        ]);
 
         const categoryIdsWithProducts = new Set(
             categoriesWithProducts

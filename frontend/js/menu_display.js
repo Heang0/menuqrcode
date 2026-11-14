@@ -1293,8 +1293,16 @@ function renderLoadMoreButton() {
                 }
             }
             
-            state.currentStoreData = await apiRequest(`/stores/public/slug/${slug}`, 'GET', null, false);
-            
+            // Parallel Concurrent Loading: Fetch Store, Categories, and Products Page 1 simultaneously
+            const [storeData, categoriesData, initialProductsResponse] = await Promise.all([
+                apiRequest(`/stores/public/slug/${slug}`, 'GET', null, false),
+                apiRequest(`/categories/store/slug/${slug}`, 'GET', null, false),
+                apiRequest(`/products/public-store/slug/${slug}?category=all-items&page=1&limit=${state.productsPerPage}`, 'GET', null, false)
+            ]);
+
+            state.currentStoreData = storeData;
+            state.allCategories = Array.isArray(categoriesData) ? categoriesData : [];
+
             if (!state.currentStoreData) {
                 throw new Error('Store not found');
             }
@@ -1320,17 +1328,37 @@ function renderLoadMoreButton() {
                 startBannerSlider();
             }
 
-            state.allCategories = await apiRequest(`/categories/store/slug/${slug}`, 'GET', null, false);
-
-            elements.loadingMessage.classList.add('hidden');
-
             setupSearchFunctionality();
             setupViewToggle();
             setupNavigation();
             setupEventListeners();
 
             renderCategoryTabs(state.allCategories, 'all-items');
-            await fetchAndRenderProducts('all-items');
+
+            // Render pre-fetched initial products instantly without a second network round trip
+            let products = [];
+            let totalProducts = 0;
+            if (initialProductsResponse && typeof initialProductsResponse === 'object') {
+                if (Array.isArray(initialProductsResponse.products)) {
+                    products = initialProductsResponse.products;
+                    totalProducts = initialProductsResponse.total;
+                } else if (Array.isArray(initialProductsResponse)) {
+                    products = initialProductsResponse;
+                    totalProducts = initialProductsResponse.length;
+                }
+            }
+            state.currentFilteredProducts = products;
+            state.displayedProducts = products;
+            state.totalProducts = totalProducts;
+
+            hideLoadingState();
+
+            if (state.displayedProducts.length === 0) {
+                showNoResultsMessage('');
+            } else {
+                const hasMore = state.displayedProducts.length < state.totalProducts;
+                renderMenuContent(state.displayedProducts, hasMore);
+            }
 
         } catch (error) {
             showErrorMessage('Menu Load Error', 'Error loading menu details', `Failed to load menu: ${error.message}`);
