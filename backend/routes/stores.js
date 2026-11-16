@@ -115,15 +115,18 @@ router.put('/my-store', protect, authorizeRoles('admin', 'superadmin'), upload.f
                 fetch_format: 'auto',
                 transformation: [
                     {
-                        width: 600,
+                        width: 400,
                         crop: 'limit',
                         quality: 'auto:good'
                     }
                 ]
             }
             );
-            store.logo = uploadRes.secure_url;
-            console.log('New logo uploaded:', store.logo);
+            const optimizedLogo = uploadRes.secure_url.includes('/upload/')
+                ? uploadRes.secure_url.replace(/\/upload\/(?:[^\/]*\/)?/, '/upload/f_auto,q_auto,w_400/')
+                : uploadRes.secure_url;
+            store.logo = optimizedLogo;
+            console.log('New logo uploaded (400px optimized):', store.logo);
         } else if (req.body.removeLogo === 'true') {
             console.log('Remove logo flag detected. Removing...');
             if (store.logo) {
@@ -246,13 +249,21 @@ router.get('/public/slug/:slug', async (req, res) => {
             return res.status(404).json({ message: 'Store not found.' });
         }
 
+        // Ensure logo has 400px optimization
+        let optimizedLogo = store.logo;
+        if (optimizedLogo && optimizedLogo.includes('res.cloudinary.com') && optimizedLogo.includes('/upload/') && !optimizedLogo.includes('w_400')) {
+            optimizedLogo = optimizedLogo.replace(/\/upload\/(?:(?:[a-z]_[a-zA-Z0-9:]+|f_auto|q_auto)[^/]*\/)?/, '/upload/f_auto,q_auto,w_400/');
+        }
+
+        // Cache public store data for 30 seconds in browser, 60s on CDN
+        res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=60');
         // Return store with wallpaperUrl included
         res.json({
             _id: store._id,
             name: store.name,
             address: store.address,
             phone: store.phone,
-            logo: store.logo,
+            logo: optimizedLogo,
             description: store.description,
             facebookUrl: store.facebookUrl,
             tiktokUrl: store.tiktokUrl,

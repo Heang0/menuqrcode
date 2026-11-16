@@ -12,7 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="icon" href="/public/img/favicon.ico" type="image/x-icon">
     <link
         href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
@@ -21,11 +22,32 @@
 
     <style>
         /* ── FONTS ─────────────────────────────────────────────── */
-        body, h1, h2, h3, h4, p, a, span, div, input, select, textarea, button, th, td, li {
+        body,
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        a,
+        span,
+        div,
+        input,
+        select,
+        textarea,
+        button,
+        th,
+        td,
+        li {
             font-family: 'Battambang', 'Inter', sans-serif;
         }
-        .font-bold   { font-weight: 700 !important; }
-        .font-semibold { font-weight: 600 !important; }
+
+        .font-bold {
+            font-weight: 700 !important;
+        }
+
+        .font-semibold {
+            font-weight: 600 !important;
+        }
 
         /* ── SIDEBAR ───────────────────────────────────────────── */
         #sidebar {
@@ -33,18 +55,23 @@
             max-width: 82vw;
             height: 100vh;
             position: fixed;
-            top: 0; left: 0;
+            top: 0;
+            left: 0;
             z-index: 60;
-            background: #111827;          /* gray-900 */
+            background: #111827;
+            /* gray-900 */
             overflow-y: auto;
             transform: translateX(-100%);
             transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             flex-direction: column;
             padding: 0;
-            box-shadow: 4px 0 25px rgba(0,0,0,0.4);
+            box-shadow: 4px 0 25px rgba(0, 0, 0, 0.4);
         }
-        #sidebar.mobile-open { transform: translateX(0); }
+
+        #sidebar.mobile-open {
+            transform: translateX(0);
+        }
 
         #sidebarBackdrop {
             position: fixed;
@@ -56,6 +83,7 @@
             transition: opacity 0.25s ease, visibility 0.25s ease;
             backdrop-filter: blur(2px);
         }
+
         #sidebarBackdrop.active {
             opacity: 1;
             visibility: visible;
@@ -72,7 +100,12 @@
                 box-shadow: none;
                 z-index: 40;
             }
-            #mobileMenuButton, #sidebarBackdrop, #sidebarCloseBtn { display: none !important; }
+
+            #mobileMenuButton,
+            #sidebarBackdrop,
+            #sidebarCloseBtn {
+                display: none !important;
+            }
         }
 
         /* Sidebar inner layout */
@@ -89,21 +122,35 @@
             align-items: center;
             gap: 10px;
             padding: 0.5rem 0.75rem 1.25rem;
-            border-bottom: 1px solid rgba(255,255,255,.08);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
             margin-bottom: 0.5rem;
         }
 
         .brand-icon {
-            width: 36px; height: 36px;
+            width: 36px;
+            height: 36px;
             background: #3b82f6;
             border-radius: 9px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 16px; color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
             flex-shrink: 0;
         }
 
-        .brand-name { font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.1; }
-        .brand-sub  { font-size: .68rem; color: #6b7280; font-weight: 400; }
+        .brand-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: .68rem;
+            color: #6b7280;
+            font-weight: 400;
+        }
 
         /* Nav group */
         .nav-group-label {
@@ -131,35 +178,67 @@
             transition: background .15s, color .15s;
             margin-bottom: 1px;
         }
-        .sidebar-link:hover   { background: rgba(255,255,255,.07); color: #fff; }
-        .sidebar-link.is-active { background: #1e40af; color: #fff; font-weight: 600; }
+
+        .sidebar-link:hover {
+            background: rgba(255, 255, 255, .07);
+            color: #fff;
+        }
+
+        .sidebar-link.is-active {
+            background: #1e40af;
+            color: #fff;
+            font-weight: 600;
+        }
 
         .sidebar-link .nav-icon {
-            width: 28px; height: 28px;
-            display: flex; align-items: center; justify-content: center;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             border-radius: 7px;
-            background: rgba(255,255,255,.06);
+            background: rgba(255, 255, 255, .06);
             font-size: 13px;
             flex-shrink: 0;
             transition: background .15s;
         }
 
-        .sidebar-link:hover   .nav-icon { background: rgba(255,255,255,.12); }
-        .sidebar-link.is-active .nav-icon { background: rgba(59,130,246,.5); }
+        .sidebar-link:hover .nav-icon {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .sidebar-link.is-active .nav-icon {
+            background: rgba(59, 130, 246, .5);
+        }
 
         /* Logout */
         #logoutBtn {
-            display: flex; align-items: center; gap: 10px;
-            width: 100%; padding: 0.6rem 0.75rem;
-            border-radius: 9px; border: none; cursor: pointer;
-            font-size: .82rem; font-weight: 600;
-            background: rgba(239,68,68,.12); color: #f87171;
-            text-align: left; transition: background .15s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            border-radius: 9px;
+            border: none;
+            cursor: pointer;
+            font-size: .82rem;
+            font-weight: 600;
+            background: rgba(239, 68, 68, .12);
+            color: #f87171;
+            text-align: left;
+            transition: background .15s;
             font-family: inherit;
             margin-top: auto;
         }
-        #logoutBtn:hover { background: rgba(239,68,68,.22); }
-        #logoutBtn .nav-icon { background: rgba(239,68,68,.2); font-size: 13px; }
+
+        #logoutBtn:hover {
+            background: rgba(239, 68, 68, .22);
+        }
+
+        #logoutBtn .nav-icon {
+            background: rgba(239, 68, 68, .2);
+            font-size: 13px;
+        }
 
         /* ── MOBILE HEADER ─────────────────────────────────────── */
         .mobile-header {
@@ -169,35 +248,88 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: sticky; top: 0; z-index: 50;
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
 
-        .mobile-header h1 { font-size: 1rem; font-weight: 700; color: #60a5fa; }
+        .mobile-header h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
         #mobileMenuButton {
-            background: rgba(255,255,255,.08);
-            border: none; border-radius: 6px;
-            padding: 5px; color: white; cursor: pointer; line-height: 0;
+            background: rgba(255, 255, 255, .08);
+            border: none;
+            border-radius: 6px;
+            padding: 5px;
+            color: white;
+            cursor: pointer;
+            line-height: 0;
         }
 
 
         /* ── LAYOUT ────────────────────────────────────────────── */
-        .admin-wrap { display: flex; min-height: 100vh; background: #f1f5f9; }
-        .main-area  { flex: 1; min-width: 0; padding: 0.875rem 1rem; }
-        @media (min-width: 1024px) { .main-area { padding: 1rem 1.5rem; } }
+        .admin-wrap {
+            display: flex;
+            min-height: 100vh;
+            background: #f1f5f9;
+        }
+
+        .main-area {
+            flex: 1;
+            min-width: 0;
+            padding: 0.875rem 1rem;
+        }
+
+        @media (min-width: 1024px) {
+            .main-area {
+                padding: 1rem 1.5rem;
+            }
+        }
 
         /* ── PAGE HEADER ───────────────────────────────────────── */
         .page-header {
-            display: flex; align-items: center;
-            justify-content: space-between; flex-wrap: wrap; gap: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
             padding-bottom: 0.5rem;
             border-bottom: 2px solid #3b82f6;
             margin-bottom: 1rem;
         }
 
-        .page-header h2 { font-size: 1.2rem; font-weight: 700; color: #111827; margin: 0; line-height: 1.2; }
-        .admin-info { display: flex; align-items: center; gap: 8px; }
-        #adminName { font-size: .82rem; font-weight: 600; color: #374151; }
-        #mainHeaderStoreLogo { height: 30px; width: 30px; object-fit: contain; border-radius: 50%; border: 1px solid #e5e7eb; padding: 1px; background: white; }
+        .page-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #adminName {
+            font-size: .82rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        #mainHeaderStoreLogo {
+            height: 30px;
+            width: 30px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 1px solid #e5e7eb;
+            padding: 1px;
+            background: white;
+        }
 
         /* ── SECTION CARD ──────────────────────────────────────── */
         .section-card {
@@ -206,43 +338,69 @@
             border-radius: 12px;
             padding: 1.1rem 1.25rem;
             margin-bottom: 1.25rem;
-            box-shadow: 0 1px 4px rgba(0,0,0,.05);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
         }
 
-        @media (min-width: 640px) { .section-card { padding: 1.25rem 1.5rem; } }
+        @media (min-width: 640px) {
+            .section-card {
+                padding: 1.25rem 1.5rem;
+            }
+        }
 
         .section-title {
-            font-size: 0.95rem; font-weight: 700; color: #111827;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #111827;
             padding-bottom: 0.45rem;
             border-bottom: 1px solid #e5e7eb;
             margin-bottom: 0.875rem;
-            display: flex; align-items: center; gap: 7px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
         }
 
-        .section-title i { color: #3b82f6; }
+        .section-title i {
+            color: #3b82f6;
+        }
 
         /* ── STAT CARDS ────────────────────────────────────────── */
         .stat-block {
             border-radius: 12px;
             padding: 1.1rem 1.25rem;
-            display: flex; align-items: center;
+            display: flex;
+            align-items: center;
             justify-content: space-between;
-            box-shadow: 0 2px 6px rgba(0,0,0,.07);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .07);
             min-height: 86px;
         }
 
-        .stat-block .stat-num  { font-size: 1.75rem; font-weight: 800; line-height: 1; }
-        .stat-block .stat-lbl  { font-size: .78rem; font-weight: 500; opacity: .85; margin-top: 3px; }
-        .stat-block .stat-ico  { font-size: 2.2rem; opacity: .3; }
+        .stat-block .stat-num {
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .stat-block .stat-lbl {
+            font-size: .78rem;
+            font-weight: 500;
+            opacity: .85;
+            margin-top: 3px;
+        }
+
+        .stat-block .stat-ico {
+            font-size: 2.2rem;
+            opacity: .3;
+        }
 
         /* Category breakdown card */
         #categoryProductCountsContainer {
             border-radius: 12px;
             padding: 1.1rem 1.25rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,.07);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .07);
             background: #7c3aed;
             color: white;
         }
+
         #categoryProductCountsContainer h4 {
             font-size: .92rem;
             font-weight: 700;
@@ -251,25 +409,31 @@
             align-items: center;
             justify-content: space-between;
         }
+
         .cat-counts-scroll {
             max-height: 380px;
             overflow-y: auto;
             padding-right: 4px;
         }
+
         .cat-counts-scroll::-webkit-scrollbar {
             width: 6px;
         }
+
         .cat-counts-scroll::-webkit-scrollbar-track {
             background: rgba(255, 255, 255, 0.1);
             border-radius: 4px;
         }
+
         .cat-counts-scroll::-webkit-scrollbar-thumb {
             background: rgba(255, 255, 255, 0.35);
             border-radius: 4px;
         }
+
         .cat-counts-scroll::-webkit-scrollbar-thumb:hover {
             background: rgba(255, 255, 255, 0.55);
         }
+
         #categoryProductCountsList {
             list-style: none;
             padding: 0;
@@ -278,6 +442,7 @@
             grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
             gap: 8px;
         }
+
         #categoryProductCountsList li {
             font-size: .82rem;
             padding: 8px 12px;
@@ -286,12 +451,16 @@
             border: 1px solid rgba(255, 255, 255, 0.15);
             transition: background 0.15s ease;
         }
+
         #categoryProductCountsList li:hover {
             background: rgba(255, 255, 255, 0.22);
         }
 
         /* ── FORM ──────────────────────────────────────────────── */
-        .form-group { margin-bottom: 1rem; }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
         .form-label {
             display: flex;
             align-items: center;
@@ -302,6 +471,7 @@
             height: 20px;
             line-height: 20px;
         }
+
         .form-input {
             width: 100%;
             height: 42px;
@@ -335,8 +505,9 @@
         }
 
         .form-input:focus {
-            outline: none; border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
         }
 
         textarea.form-input {
@@ -346,67 +517,148 @@
             line-height: 1.4;
             resize: vertical;
         }
-        .form-hint { font-size: .72rem; color: #9ca3af; margin-top: 4px; }
 
-        .file-btn-wrap { }
+        .form-hint {
+            font-size: .72rem;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        .file-btn-wrap {}
+
         .file-btn-wrap input[type="file"] {
-            display: block; width: 100%;
-            font-size: .8rem; color: #6b7280;
+            display: block;
+            width: 100%;
+            font-size: .8rem;
+            color: #6b7280;
         }
 
         .file-btn-wrap input[type="file"]::file-selector-button {
-            background: #2563eb; color: white;
-            border: none; border-radius: 7px;
-            padding: 6px 14px; font-size: .78rem; font-weight: 600;
-            cursor: pointer; margin-right: 10px;
-            font-family: inherit; transition: background .15s;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 6px 14px;
+            font-size: .78rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+            font-family: inherit;
+            transition: background .15s;
         }
 
-        .file-btn-wrap input[type="file"]::file-selector-button:hover { background: #1d4ed8; }
+        .file-btn-wrap input[type="file"]::file-selector-button:hover {
+            background: #1d4ed8;
+        }
 
         .file-input-plain {
-            display: block; width: 100%;
-            font-size: .8rem; color: #6b7280;
+            display: block;
+            width: 100%;
+            font-size: .8rem;
+            color: #6b7280;
         }
+
         .file-input-plain::file-selector-button {
-            background: #2563eb; color: white;
-            border: none; border-radius: 7px;
-            padding: 6px 14px; font-size: .78rem; font-weight: 600;
-            cursor: pointer; margin-right: 10px;
-            font-family: inherit; transition: background .15s;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 6px 14px;
+            font-size: .78rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+            font-family: inherit;
+            transition: background .15s;
         }
-        .file-input-plain::file-selector-button:hover { background: #1d4ed8; }
+
+        .file-input-plain::file-selector-button:hover {
+            background: #1d4ed8;
+        }
 
         .info-tip {
-            background: #eff6ff; border: 1px solid #bfdbfe;
-            border-radius: 9px; padding: 10px 14px;
-            font-size: .78rem; color: #1d4ed8;
-            display: flex; gap: 8px; align-items: flex-start;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 9px;
+            padding: 10px 14px;
+            font-size: .78rem;
+            color: #1d4ed8;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
             margin-bottom: 10px;
         }
 
 
         /* ── BUTTONS ───────────────────────────────────────────── */
         .btn {
-            display: inline-flex; align-items: center; gap: 7px;
-            padding: 9px 18px; border-radius: 9px;
-            font-size: .82rem; font-weight: 700; border: none;
-            cursor: pointer; transition: all .15s;
-            font-family: inherit; text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border-radius: 9px;
+            font-size: .82rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all .15s;
+            font-family: inherit;
+            text-decoration: none;
         }
 
-        .btn-blue   { background: #2563eb; color: white; }
-        .btn-blue:hover { background: #1d4ed8; }
-        .btn-green  { background: #16a34a; color: white; }
-        .btn-green:hover { background: #15803d; }
-        .btn-red    { background: #dc2626; color: white; }
-        .btn-red:hover { background: #b91c1c; }
-        .btn-gray   { background: #e5e7eb; color: #374151; }
-        .btn-gray:hover { background: #d1d5db; }
-        .btn-purple { background: #7c3aed; color: white; }
-        .btn-purple:hover { background: #6d28d9; }
-        .btn-indigo { background: #4f46e5; color: white; }
-        .btn-indigo:hover { background: #4338ca; }
+        .btn-blue {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-blue:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-green {
+            background: #16a34a;
+            color: white;
+        }
+
+        .btn-green:hover {
+            background: #15803d;
+        }
+
+        .btn-red {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-red:hover {
+            background: #b91c1c;
+        }
+
+        .btn-gray {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-gray:hover {
+            background: #d1d5db;
+        }
+
+        .btn-purple {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .btn-purple:hover {
+            background: #6d28d9;
+        }
+
+        .btn-indigo {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-indigo:hover {
+            background: #4338ca;
+        }
 
         /* ── TABLE ─────────────────────────────────────────────── */
         .tbl-wrap {
@@ -416,142 +668,381 @@
             -webkit-overflow-scrolling: touch;
             width: 100%;
         }
-        .admin-tbl { width: 100%; border-collapse: collapse; min-width: 480px; }
-        .admin-tbl thead { background: #f9fafb; }
+
+        .admin-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 480px;
+        }
+
+        .admin-tbl thead {
+            background: #f9fafb;
+        }
+
         .admin-tbl th {
-            padding: 10px 14px; text-align: left;
-            font-size: .68rem; font-weight: 700; color: #6b7280;
-            text-transform: uppercase; letter-spacing: .6px;
+            padding: 10px 14px;
+            text-align: left;
+            font-size: .68rem;
+            font-weight: 700;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: .6px;
             border-bottom: 1px solid #e5e7eb;
             white-space: nowrap;
         }
 
         .admin-tbl td {
-            padding: 10px 14px; font-size: .82rem; color: #374151;
-            border-bottom: 1px solid #f3f4f6; vertical-align: middle;
+            padding: 10px 14px;
+            font-size: .82rem;
+            color: #374151;
+            border-bottom: 1px solid #f3f4f6;
+            vertical-align: middle;
             white-space: nowrap;
         }
-        .admin-tbl tbody tr:last-child td { border-bottom: none; }
-        .admin-tbl tbody tr:hover { background: #fafafa; }
+
+        .admin-tbl tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .admin-tbl tbody tr:hover {
+            background: #fafafa;
+        }
 
         @media (max-width: 640px) {
-            .modal-content { padding: 1rem; border-radius: 12px; margin: 0.5rem; max-height: 92vh; }
-            .modal-overlay { padding: 0.5rem; }
-            .section-card { padding: 1rem 0.875rem; border-radius: 12px; }
-            .admin-wrap { flex-direction: column; }
-            .main-area { padding: 0.75rem 0.75rem; }
-            .stat-block { padding: 0.875rem 1rem; }
-            .stat-block .stat-num { font-size: 1.4rem; }
-            .page-header h2 { font-size: 1.1rem; }
-            .form-input { font-size: 16px !important; }
+            .modal-content {
+                padding: 1rem;
+                border-radius: 12px;
+                margin: 0.5rem;
+                max-height: 92vh;
+            }
+
+            .modal-overlay {
+                padding: 0.5rem;
+            }
+
+            .section-card {
+                padding: 1rem 0.875rem;
+                border-radius: 12px;
+            }
+
+            .admin-wrap {
+                flex-direction: column;
+            }
+
+            .main-area {
+                padding: 0.75rem 0.75rem;
+            }
+
+            .stat-block {
+                padding: 0.875rem 1rem;
+            }
+
+            .stat-block .stat-num {
+                font-size: 1.4rem;
+            }
+
+            .page-header h2 {
+                font-size: 1.1rem;
+            }
+
+            .form-input {
+                font-size: 16px !important;
+            }
         }
 
         /* ── MODALS ────────────────────────────────────────────── */
         .modal-overlay {
-            position: fixed; inset: 0;
-            background: rgba(17,24,39,.7);
-            display: flex; align-items: center; justify-content: center;
-            padding: 1rem; z-index: 50;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, .7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 50;
             backdrop-filter: blur(4px);
         }
-        .modal-overlay.hidden { display: none !important; }
+
+        .modal-overlay.hidden {
+            display: none !important;
+        }
 
         .modal-content {
-            background: white; border-radius: 14px;
-            box-shadow: 0 20px 50px rgba(0,0,0,.18);
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .18);
             border: 1px solid #e5e7eb;
-            padding: 1.5rem; width: 100%;
-            max-height: 90vh; overflow-y: auto;
+            padding: 1.5rem;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
         }
-        #editCategoryModal .modal-content { max-width: 420px; }
-        #editProductModal   .modal-content { max-width: 768px; }
+
+        #editCategoryModal .modal-content {
+            max-width: 420px;
+        }
+
+        #editProductModal .modal-content {
+            max-width: 768px;
+        }
 
         .modal-header {
-            font-size: 1.1rem; font-weight: 700; color: #111827;
-            padding-bottom: 0.75rem; border-bottom: 1px solid #e5e7eb;
-            margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #111827;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        .modal-header i { color: #3b82f6; }
+
+        .modal-header i {
+            color: #3b82f6;
+        }
 
         /* custom message modal */
-        #customMessageModal .modal-content { max-width: 450px; text-align: center; padding: 1.5rem; }
-        #customMessageModal .modal-title { font-size: 1.5rem; font-weight: 700; color: #111827; margin-bottom: 0.75rem; }
-        #customMessageModal .modal-body  { font-size: .9rem; color: #4b5563; margin-bottom: 1.25rem; }
-        #customMessageModal .modal-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-        #customMessageModal .modal-button { padding: 9px 20px; border-radius: 9px; font-weight: 700; font-size: .82rem; border: none; cursor: pointer; transition: all .15s; font-family: inherit; }
-        #customMessageModal .modal-button.confirm-btn { background: #ef4444; color: white; }
-        #customMessageModal .modal-button.confirm-btn:hover { background: #dc2626; }
-        #customMessageModal .modal-button.cancel-btn  { background: #e5e7eb; color: #374151; }
-        #customMessageModal .modal-button.cancel-btn:hover { background: #d1d5db; }
-        #customMessageModal .modal-button.ok-btn      { background: #2563eb; color: white; }
-        #customMessageModal .modal-button.ok-btn:hover { background: #1d4ed8; }
+        #customMessageModal .modal-content {
+            max-width: 450px;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        #customMessageModal .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.75rem;
+        }
+
+        #customMessageModal .modal-body {
+            font-size: .9rem;
+            color: #4b5563;
+            margin-bottom: 1.25rem;
+        }
+
+        #customMessageModal .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        #customMessageModal .modal-button {
+            padding: 9px 20px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: .82rem;
+            border: none;
+            cursor: pointer;
+            transition: all .15s;
+            font-family: inherit;
+        }
+
+        #customMessageModal .modal-button.confirm-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        #customMessageModal .modal-button.confirm-btn:hover {
+            background: #dc2626;
+        }
+
+        #customMessageModal .modal-button.cancel-btn {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        #customMessageModal .modal-button.cancel-btn:hover {
+            background: #d1d5db;
+        }
+
+        #customMessageModal .modal-button.ok-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        #customMessageModal .modal-button.ok-btn:hover {
+            background: #1d4ed8;
+        }
 
         /* product image popup */
         #productImagePopupModal .modal-content-wrapper {
-            background: white; border-radius: 14px;
-            box-shadow: 0 20px 50px rgba(0,0,0,.18);
-            width: 100%; max-width: 600px; max-height: 90vh;
-            overflow-y: auto; position: relative;
-            padding: 1rem; display: flex; flex-direction: column; align-items: center;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .18);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         #productImagePopupModal #popupProductImage {
-            max-width: 100%; max-height: 70vh; object-fit: contain; margin-bottom: 1rem;
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            margin-bottom: 1rem;
         }
-        #productImagePopupModal .product-popup-info { text-align: center; padding: 0 1rem; }
-        #productImagePopupModal .product-popup-info h3 { font-size: 1.3rem; font-weight: 700; color: #111827; margin-bottom: 0.4rem; }
-        #productImagePopupModal .product-popup-info p  { font-size: .85rem; color: #4b5563; line-height: 1.4; }
+
+        #productImagePopupModal .product-popup-info {
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        #productImagePopupModal .product-popup-info h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.4rem;
+        }
+
+        #productImagePopupModal .product-popup-info p {
+            font-size: .85rem;
+            color: #4b5563;
+            line-height: 1.4;
+        }
 
         /* product image in table */
-        .product-list-image-container { position: relative; width: 48px; height: 48px; overflow: hidden; border-radius: 7px; flex-shrink: 0; }
-        .product-list-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .product-list-image-container {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            overflow: hidden;
+            border-radius: 7px;
+            flex-shrink: 0;
+        }
+
+        .product-list-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
         /* telegram */
         .telegram-link-item {
-            background: #f9fafb; border: 1px solid #e5e7eb;
-            border-radius: 9px; padding: 12px; margin-bottom: 10px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 9px;
+            padding: 12px;
+            margin-bottom: 10px;
         }
+
         .telegram-link-input {
-            border: 1.5px solid #d1d5db; border-radius: 7px;
-            padding: 8px 12px; width: 100%; font-size: .875rem;
-            transition: border-color .2s, box-shadow .2s; font-family: inherit; color: #111827;
+            border: 1.5px solid #d1d5db;
+            border-radius: 7px;
+            padding: 8px 12px;
+            width: 100%;
+            font-size: .875rem;
+            transition: border-color .2s, box-shadow .2s;
+            font-family: inherit;
+            color: #111827;
         }
+
         .telegram-link-input:focus {
-            outline: none; border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
         }
+
         .remove-telegram-link {
-            background: #fee2e2; color: #ef4444; border: none;
-            border-radius: 6px; padding: 5px 12px;
-            font-size: .72rem; font-weight: 700; cursor: pointer;
-            transition: background .15s; font-family: inherit;
+            background: #fee2e2;
+            color: #ef4444;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: .72rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .15s;
+            font-family: inherit;
         }
-        .remove-telegram-link:hover { background: #fecaca; }
+
+        .remove-telegram-link:hover {
+            background: #fecaca;
+        }
 
         /* banner */
-        .banner-preview { transition: all .3s; }
-        .banner-preview:hover { transform: translateY(-2px); }
-        #currentBannersPreview { min-height: 100px; }
-        #newBannersPreview img { border: 2px solid #3b82f6; border-radius: 7px; }
-        #currentBannersPreview img { border: 2px solid #e5e7eb; border-radius: 7px; }
+        .banner-preview {
+            transition: all .3s;
+        }
+
+        .banner-preview:hover {
+            transform: translateY(-2px);
+        }
+
+        #currentBannersPreview {
+            min-height: 100px;
+        }
+
+        #newBannersPreview img {
+            border: 2px solid #3b82f6;
+            border-radius: 7px;
+        }
+
+        #currentBannersPreview img {
+            border: 2px solid #e5e7eb;
+            border-radius: 7px;
+        }
 
         /* qr / link box */
         .info-box {
-            background: #f9fafb; border: 1px solid #e5e7eb;
-            border-radius: 12px; padding: 1.25rem 1.5rem; margin-top: 1.25rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1.25rem;
         }
-        .info-box h4 { font-size: .9rem; font-weight: 700; color: #111827; margin-bottom: 1rem; display: flex; align-items: center; gap: 7px; }
-        .info-box h4 i { color: #3b82f6; }
+
+        .info-box h4 {
+            font-size: .9rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .info-box h4 i {
+            color: #3b82f6;
+        }
 
         /* search wrap */
-        .search-wrap { position: relative; }
-        .search-wrap input { padding-left: 36px !important; }
-        .search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-wrap input {
+            padding-left: 36px !important;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
 
         /* messages */
-        #storeMessage, #categoryMessage, #editCategoryMessage,
-        #productMessage, #editProductMessage, #copyMessage {
-            font-size: .78rem; padding: 7px 12px; border-radius: 7px; margin-top: 8px;
+        #storeMessage,
+        #categoryMessage,
+        #editCategoryMessage,
+        #productMessage,
+        #editProductMessage,
+        #copyMessage {
+            font-size: .78rem;
+            padding: 7px 12px;
+            border-radius: 7px;
+            margin-top: 8px;
         }
     </style>
 </head>
@@ -559,526 +1050,589 @@
 
 <body class="bg-gray-100" style="min-height:100vh;">
 
-<!-- Mobile header -->
-<header class="mobile-header lg:hidden">
-    <div style="display:flex;align-items:center;gap:8px;">
-        <img id="mobileHeaderStoreLogo" src="" alt="Store Logo" style="display:none;height:26px;width:26px;object-fit:contain;border-radius:6px;background:white;padding:1px;">
-        <h1 id="mobileHeaderTitle">Admin Panel</h1>
-    </div>
-    <button id="mobileMenuButton">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
-        </svg>
-    </button>
-</header>
-
-<div id="sidebarBackdrop"></div>
-
-<div class="admin-wrap">
-
-    <!-- ══ SIDEBAR ═════════════════════════════════════════════ -->
-    <aside id="sidebar">
-        <div class="sidebar-inner">
-            <!-- Brand -->
-            <div class="sidebar-brand" style="display:flex;align-items:center;justify-content:space-between;">
-                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                    <div class="brand-icon" id="sidebarBrandIcon" style="overflow:hidden;position:relative;">
-                        <img id="sidebarStoreLogo" src="" alt="Store Logo" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:8px;">
-                        <i class="fas fa-tags" id="sidebarDefaultIcon"></i>
-                    </div>
-                    <div style="min-width:0;">
-                        <div class="brand-name truncate" id="sidebarStoreName">Admin Panel</div>
-                        <div class="brand-sub">QR Digital Menu</div>
-                    </div>
-                </div>
-                <button id="sidebarCloseBtn" class="lg:hidden text-gray-400 hover:text-white p-1 text-lg focus:outline-none cursor-pointer">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <nav style="flex:1;">
-                <div class="nav-group-label">Overview</div>
-                <ul style="list-style:none;padding:0;margin:0 0 4px;">
-                    <li>
-                        <a href="#dashboard-overview" class="sidebar-link" data-target="dashboard-overview-section">
-                            <span class="nav-icon"><i class="fas fa-gauge-high"></i></span>
-                            Dashboard
-                        </a>
-                    </li>
-                </ul>
-
-                <div class="nav-group-label">Store</div>
-                <ul style="list-style:none;padding:0;margin:0 0 4px;">
-                    <li>
-                        <a href="#store-management" class="sidebar-link" data-target="store-management-section">
-                            <span class="nav-icon"><i class="fas fa-store"></i></span>
-                            Store Info &amp; QR
-                        </a>
-                    </li>
-                </ul>
-
-                <div class="nav-group-label">Menu</div>
-                <ul style="list-style:none;padding:0;margin:0;">
-                    <li>
-                        <a href="#category-management" class="sidebar-link" data-target="category-management-section">
-                            <span class="nav-icon"><i class="fas fa-folder-open"></i></span>
-                            Categories
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#add-products" class="sidebar-link" data-target="add-products-section">
-                            <span class="nav-icon"><i class="fas fa-circle-plus"></i></span>
-                            Add Products
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#your-products" class="sidebar-link" data-target="your-products-section">
-                            <span class="nav-icon"><i class="fas fa-list"></i></span>
-                            Your Products
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-
-            <button id="logoutBtn" style="margin-top:1rem;">
-                <span class="nav-icon"><i class="fas fa-right-from-bracket"></i></span>
-                Logout
-            </button>
+    <!-- Mobile header -->
+    <header class="mobile-header lg:hidden">
+        <div style="display:flex;align-items:center;gap:8px;">
+            <img id="mobileHeaderStoreLogo" src="" alt="Store Logo"
+                style="display:none;height:26px;width:26px;object-fit:contain;border-radius:6px;background:white;padding:1px;">
+            <h1 id="mobileHeaderTitle">Admin Panel</h1>
         </div>
-    </aside>
-
-    <!-- ══ MAIN ═══════════════════════════════════════════════ -->
-    <main class="main-area" style="flex:1;overflow-y:auto;">
-
-        <!-- Page header -->
-        <div class="page-header">
-            <h2>Admin Dashboard</h2>
-            <div class="admin-info">
-                <img id="mainHeaderStoreLogo" src="" alt="Store Logo" style="display:none;height:28px;width:28px;object-fit:contain;border-radius:50%;border:1px solid #e5e7eb;padding:1px;background:white;">
-                <span id="adminName">Loading...</span>
-            </div>
-        </div>
-
-        <!-- ═══ DASHBOARD OVERVIEW ══════════════════════════════ -->
-        <section id="dashboard-overview-section" class="section-card">
-            <h3 class="section-title"><i class="fas fa-gauge-high"></i> Dashboard Overview</h3>
-
-            <!-- Quick Stats Row (Compact, independent) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                <!-- Products stat -->
-                <div class="stat-block" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color:white;">
-                    <div>
-                        <p class="stat-num" id="totalProductsCount">0</p>
-                        <p class="stat-lbl">Total Products</p>
-                    </div>
-                    <i class="fas fa-tags stat-ico"></i>
-                </div>
-
-                <!-- Categories stat -->
-                <div class="stat-block" style="background: linear-gradient(135deg, #16a34a, #15803d); color:white;">
-                    <div>
-                        <p class="stat-num" id="totalCategoriesCount">0</p>
-                        <p class="stat-lbl">Total Categories</p>
-                    </div>
-                    <i class="fas fa-folder-open stat-ico"></i>
-                </div>
-            </div>
-
-            <!-- Per-category breakdown (Multi-column responsive scroll card) -->
-            <div id="categoryProductCountsContainer">
-                <h4>
-                    <span style="display:inline-flex;align-items:center;gap:8px;">
-                        <i class="fas fa-layer-group" style="opacity:.85;"></i>
-                        Products per Category
-                    </span>
-                    <span id="categoryCountBadge" style="font-size:0.75rem;font-weight:500;opacity:0.85;background:rgba(255,255,255,0.15);padding:2px 8px;border-radius:12px;">Category Breakdown</span>
-                </h4>
-                <div class="cat-counts-scroll">
-                    <ul id="categoryProductCountsList">
-                        <li style="opacity:.6;">Loading...</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══ STORE INFO & QR ══════════════════════════════════ -->
-        <section id="store-management-section" class="section-card hidden">
-            <h3 class="section-title"><i class="fas fa-store"></i> Store Information &amp; QR Code</h3>
-
-            <form id="storeForm" class="space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label for="storeName" class="form-label">Store Name</label>
-                        <input type="text" id="storeName" name="name" required placeholder="Your Store Name" class="form-input">
-                    </div>
-                    <div>
-                        <label for="storePhone" class="form-label">Phone</label>
-                        <input type="tel" id="storePhone" name="phone" placeholder="+123 456 7890" class="form-input">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="storeAddress" class="form-label">Address</label>
-                    <input type="text" id="storeAddress" name="address" placeholder="123 Main St, City, Country" class="form-input">
-                </div>
-
-                <div>
-                    <label for="storeDescription" class="form-label">Store Description</label>
-                    <textarea id="storeDescription" name="description" rows="3" placeholder="A brief description of your store..." class="form-input"></textarea>
-                </div>
-
-                <!-- Social links -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label for="storeFacebook" class="form-label"><i class="fab fa-facebook" style="color:#1877f2;"></i> Facebook URL</label>
-                        <input type="url" id="storeFacebook" name="facebookUrl" placeholder="https://facebook.com/yourstore" class="form-input">
-                    </div>
-                    <div>
-                        <label for="storeTikTok" class="form-label"><i class="fab fa-tiktok" style="color:#010101;"></i> TikTok URL</label>
-                        <input type="url" id="storeTikTok" name="tiktokUrl" placeholder="https://tiktok.com/@yourstore" class="form-input">
-                    </div>
-                    <div>
-                        <label for="storeWebsite" class="form-label"><i class="fas fa-globe" style="color:#6b7280;"></i> Website URL</label>
-                        <input type="url" id="storeWebsite" name="websiteUrl" placeholder="https://yourstore.com" class="form-input">
-                    </div>
-                </div>
-
-                <!-- Telegram links -->
-                <div>
-                    <label class="form-label">Telegram Sales Links <span style="font-weight:400;color:#9ca3af;">(Max 5)</span></label>
-                    <div id="telegramLinksContainer" class="space-y-3"></div>
-                    <button type="button" id="addTelegramLinkBtn" class="btn btn-green" style="margin-top:10px;font-size:.78rem;padding:7px 14px;">
-                        <i class="fas fa-plus"></i> Add Telegram Link
-                    </button>
-                    <p class="form-hint" style="margin-top:5px;">Add up to 5 Telegram links for different sales agents (e.g. https://t.me/username).</p>
-                </div>
-
-                <!-- Store Logo -->
-                <div>
-                    <label for="storeLogo" class="form-label">Store Logo <span style="font-weight:400;color:#9ca3af;">(PNG, JPG)</span></label>
-                    <div class="file-btn-wrap">
-                        <input type="file" id="storeLogo" name="logo" accept="image/*">
-                    </div>
-                    <img id="currentLogo" style="margin-top:10px;max-height:100px;object-fit:contain;border-radius:8px;border:1px solid #e5e7eb;padding:6px;display:none;" src="" alt="Current Store Logo">
-                    <div style="margin-top:8px;display:none;" id="removeLogoContainer">
-                        <label style="display:flex;align-items:center;gap:7px;font-size:.78rem;color:#374151;cursor:pointer;">
-                            <input type="checkbox" id="removeStoreLogo" style="width:14px;height:14px;">
-                            Remove current logo
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Store Banners -->
-                <div>
-                    <label for="storeBanner" class="form-label">Store Banners <span style="font-weight:400;color:#9ca3af;">(Max 3, PNG, JPG)</span></label>
-                    <div class="info-tip">
-                        <i class="fas fa-info-circle" style="margin-top:2px;flex-shrink:0;"></i>
-                        <span><strong>How to add banners:</strong> Select multiple at once or add one by one. Maximum 3 banners allowed.</span>
-                    </div>
-                    <input type="file" id="storeBanner" name="banner" accept="image/*" multiple class="file-input-plain">
-                    <div id="currentBannersPreview" class="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
-                    <div style="margin-top:8px;display:none;" id="removeBannerContainer">
-                        <label style="display:flex;align-items:center;gap:7px;font-size:.78rem;color:#374151;cursor:pointer;">
-                            <input type="checkbox" id="removeStoreBanner" style="width:14px;height:14px;">
-                            Remove all current banners
-                        </label>
-                    </div>
-                </div>
-
-                <div>
-                    <button type="submit" class="btn btn-blue">
-                        <i class="fas fa-save"></i> Save Store Info
-                    </button>
-                    <p id="storeMessage" class="hidden"></p>
-                </div>
-            </form>
-
-            <!-- QR Code -->
-            <div class="info-box">
-                <h4><i class="fas fa-qrcode"></i> Your Store QR Code</h4>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
-                    <div id="qrCodeContainer" style="padding:14px;background:white;border:1px solid #e5e7eb;border-radius:10px;display:inline-block;">
-                        <p style="color:#9ca3af;font-size:.78rem;">Generate QR code after saving store info.</p>
-                    </div>
-                    <button id="downloadQrBtn" class="btn btn-purple" style="display:none;">
-                        <i class="fas fa-download"></i> Download QR Code
-                    </button>
-                </div>
-                <p style="font-size:.78rem;color:#6b7280;margin-top:10px;">Share this QR code with your customers to display your menu.</p>
-            </div>
-
-            <!-- Menu Link -->
-            <div class="info-box">
-                <h4><i class="fas fa-link"></i> Direct Menu Link</h4>
-                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-                    <input type="text" id="publicMenuLink" readonly value="Link will appear here after saving store info."
-                        style="flex:1;min-width:200px;padding:9px 12px;border:1.5px solid #d1d5db;border-radius:9px;background:#f9fafb;color:#6b7280;font-size:.82rem;cursor:copy;font-family:inherit;">
-                    <button id="copyMenuLinkBtn" class="btn btn-indigo" style="display:none;">
-                        <i class="fas fa-copy"></i> Copy Link
-                    </button>
-                </div>
-                <p id="copyMessage" class="hidden"></p>
-            </div>
-        </section>
-
-        <!-- ═══ CATEGORIES ═══════════════════════════════════════ -->
-        <section id="category-management-section" class="section-card hidden">
-            <h3 class="section-title"><i class="fas fa-folder-open"></i> Manage Categories</h3>
-
-            <form id="categoryForm" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.25rem;align-items:flex-start;">
-                <input type="text" id="categoryName" placeholder="New category name..." required
-                    class="form-input" style="flex:1;min-width:180px;">
-                <button type="submit" class="btn btn-green">
-                    <i class="fas fa-plus"></i> Add Category
-                </button>
-                <p id="categoryMessage" class="hidden" style="flex-basis:100%;"></p>
-            </form>
-
-            <!-- Search Categories -->
-            <div class="mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-                <div class="search-wrap flex-1">
-                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                    <input type="text" id="categorySearchInput" placeholder="Search categories..." class="form-input">
-                </div>
-            </div>
-
-            <div class="tbl-wrap">
-                <table class="admin-tbl">
-                    <thead>
-                        <tr>
-                            <th>Category Name</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="categoryList">
-                        <tr>
-                            <td colspan="2" style="text-align:center;color:#9ca3af;padding:1.5rem;">No categories added yet.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div id="categoryPaginationContainer" style="margin-top:1rem;"></div>
-
-            <!-- Edit Category Modal -->
-            <div id="editCategoryModal" class="modal-overlay hidden">
-                <div class="modal-content">
-                    <div class="modal-header"><i class="fas fa-edit"></i> Edit Category</div>
-                    <form id="editCategoryForm" class="space-y-4">
-                        <input type="hidden" id="editCategoryId">
-                        <div>
-                            <label for="editCategoryName" class="form-label">Category Name</label>
-                            <input type="text" id="editCategoryName" name="name" required class="form-input">
-                        </div>
-                        <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
-                            <button type="button" id="cancelEditCategoryBtn" class="btn btn-gray">Cancel</button>
-                            <button type="submit" class="btn btn-blue"><i class="fas fa-save"></i> Save Changes</button>
-                        </div>
-                        <p id="editCategoryMessage" class="hidden text-center"></p>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══ ADD PRODUCTS ═════════════════════════════════════ -->
-        <section id="add-products-section" class="section-card hidden">
-            <h3 class="section-title"><i class="fas fa-circle-plus"></i> Add New Product</h3>
-
-            <form id="productForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label for="productName" class="form-label">Product Name</label>
-                    <input type="text" id="productName" name="title" required placeholder="products" class="form-input">
-                </div>
-                <div>
-                    <label for="productCategory" class="form-label">Category</label>
-                    <select id="productCategory" name="category" required class="form-input">
-                        <option value="">Select a Category</option>
-                    </select>
-                </div>
-                <div class="md:col-span-2">
-                    <label for="productDescription" class="form-label">Description</label>
-                    <textarea id="productDescription" name="description" rows="3" placeholder="A brief description of the product..." class="form-input"></textarea>
-                </div>
-                <div>
-                    <label for="productPrice" class="form-label">Price <span style="font-weight:400;color:#9ca3af;">(Optional)</span></label>
-                    <input type="text" id="productPrice" name="price" placeholder="e.g., 9.99 or 1XX$" class="form-input">
-                </div>
-                <div>
-                    <label for="productImageUrl" class="form-label">Image URL <span style="font-weight:400;color:#9ca3af;">(Optional)</span></label>
-                    <input type="url" id="productImageUrl" name="imageUrl" placeholder="https://example.com/image.jpg" class="form-input">
-                    <p class="form-hint">URL takes precedence over file upload.</p>
-                </div>
-                <div class="md:col-span-2">
-                    <label for="productImage" class="form-label">Product Image File <span style="font-weight:400;color:#9ca3af;">(PNG, JPG)</span></label>
-                    <div class="file-btn-wrap">
-                        <input type="file" id="productImage" name="image" accept="image/*">
-                    </div>
-                    <img id="newProductImagePreview" class="mt-3 hidden" style="max-height:140px;object-fit:contain;border-radius:8px;border:1px solid #e5e7eb;padding:6px;" src="" alt="Preview">
-                </div>
-                <div class="md:col-span-2">
-                    <button type="submit" class="btn btn-green">
-                        <i class="fas fa-plus"></i> Add Product
-                    </button>
-                    <p id="productMessage" class="hidden" style="margin-top:8px;"></p>
-                </div>
-            </form>
-        </section>
-
-        <!-- ═══ YOUR PRODUCTS ════════════════════════════════════ -->
-        <section id="your-products-section" class="section-card hidden">
-            <h3 class="section-title"><i class="fas fa-list"></i> Your Products</h3>
-
-            <!-- Search & Filter -->
-            <div class="flex flex-col sm:flex-row gap-2.5 mb-3">
-                <div class="search-wrap flex-1 w-full">
-                    <svg class="w-4 h-4" style="color:#9ca3af;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                    <input type="text" id="productSearchInput" placeholder="Search products..." class="form-input">
-                </div>
-                <div class="w-full sm:w-48 flex-shrink-0">
-                    <label for="productFilterCategory" class="sr-only">Filter by Category</label>
-                    <select id="productFilterCategory" class="form-input">
-                        <option value="all">All Categories</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="tbl-wrap">
-                <table class="admin-tbl">
-                    <thead>
-                        <tr>
-                            <th>Image</th>
-                            <th>Product Name</th>
-                            <th>Category</th>
-                            <th>Price (USD)</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="productListTableBody">
-                        <tr>
-                            <td colspan="5" style="text-align:center;color:#9ca3af;padding:1.5rem;">No products added yet.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div id="paginationContainer" style="margin-top:1rem;"></div>
-
-            <!-- Edit Product Modal -->
-            <div id="paginationContainer" class="mt-6"></div>
-
-            <div id="editProductModal" class="modal-overlay hidden">
-                <div class="modal-content">
-                    <div class="modal-header"><i class="fas fa-edit"></i> Edit Product</div>
-                    <form id="editProductForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <input type="hidden" id="editProductId">
-                        <div>
-                            <label for="editProductName" class="form-label">Product Name</label>
-                            <input type="text" id="editProductName" name="title" required class="form-input">
-                        </div>
-                        <div>
-                            <label for="editProductCategory" class="form-label">Category</label>
-                            <select id="editProductCategory" name="category" required class="form-input"></select>
-                        </div>
-                        <div class="md:col-span-2">
-                            <label for="editProductDescription" class="form-label">Description</label>
-                            <textarea id="editProductDescription" name="description" rows="3" class="form-input"></textarea>
-                        </div>
-                        <div>
-                            <label for="editProductPrice" class="form-label">Price <span style="font-weight:400;color:#9ca3af;">(Optional)</span></label>
-                            <input type="text" id="editProductPrice" name="price" placeholder="e.g., 9.99 or 1XX$" class="form-input">
-                        </div>
-                        <div>
-                            <label for="editProductAvailabilityCheckbox" class="form-label">Availability</label>
-                            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:4px;">
-                                <input type="checkbox" id="editProductAvailabilityCheckbox" name="available"
-                                    style="width:16px;height:16px;accent-color:#2563eb;cursor:pointer;">
-                                <span style="font-size:.82rem;color:#374151;">Mark as Available</span>
-                            </label>
-                        </div>
-                        <div>
-                            <label for="editProductImageUrl" class="form-label">Image URL <span style="font-weight:400;color:#9ca3af;">(Optional)</span></label>
-                            <input type="url" id="editProductImageUrl" name="imageUrl" placeholder="https://example.com/image.jpg" class="form-input">
-                            <p class="form-hint">URL takes precedence over file upload.</p>
-                        </div>
-                        <div>
-                            <label for="editProductImage" class="form-label">Change Image File</label>
-                            <div class="file-btn-wrap">
-                                <input type="file" id="editProductImage" name="image" accept="image/*">
-                            </div>
-                            <img id="currentProductImage" style="margin-top:10px;max-height:110px;object-fit:contain;border-radius:8px;border:1px solid #e5e7eb;padding:6px;display:none;" src="" alt="Current Product Image">
-                        </div>
-                        <div id="removeProductImageContainer" style="display:none;" class="md:col-span-2">
-                            <label style="display:flex;align-items:center;gap:7px;font-size:.78rem;color:#374151;cursor:pointer;">
-                                <input type="checkbox" id="removeProductImage" style="width:14px;height:14px;">
-                                Remove current image
-                            </label>
-                        </div>
-                        <div class="md:col-span-2" style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding-top:6px;">
-                            <button type="button" id="cancelEditProductBtn" class="btn btn-gray">Cancel</button>
-                            <button type="submit" class="btn btn-blue"><i class="fas fa-save"></i> Save Changes</button>
-                        </div>
-                        <p id="editProductMessage" class="md:col-span-2 text-center hidden"></p>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-    </main>
-</div>
-
-<!-- Product Image Popup Modal -->
-<div id="productImagePopupModal" class="modal-overlay hidden">
-    <div class="modal-content-wrapper">
-        <button id="closeProductImagePopupBtn" style="position:absolute;top:10px;right:10px;background:#111827;border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:white;z-index:10;">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button id="mobileMenuButton">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
         </button>
-        <img id="popupProductImage" src="" alt="Product Image" class="block w-full h-auto object-contain">
-        <div class="product-popup-info">
-            <h3 id="popupProductTitle"></h3>
-            <p id="popupProductDescriptionDetail"></p>
-            <p id="popupProductPriceDetail" style="font-size:1rem;font-weight:700;color:#111827;margin-top:6px;"></p>
+    </header>
+
+    <div id="sidebarBackdrop"></div>
+
+    <div class="admin-wrap">
+
+        <!-- ══ SIDEBAR ═════════════════════════════════════════════ -->
+        <aside id="sidebar">
+            <div class="sidebar-inner">
+                <!-- Brand -->
+                <div class="sidebar-brand" style="display:flex;align-items:center;justify-content:space-between;">
+                    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                        <div class="brand-icon" id="sidebarBrandIcon" style="overflow:hidden;position:relative;">
+                            <img id="sidebarStoreLogo" src="" alt="Store Logo"
+                                style="display:none;width:100%;height:100%;object-fit:cover;border-radius:8px;">
+                            <i class="fas fa-tags" id="sidebarDefaultIcon"></i>
+                        </div>
+                        <div style="min-width:0;">
+                            <div class="brand-name truncate" id="sidebarStoreName">Admin Panel</div>
+                            <div class="brand-sub">QR Digital Menu</div>
+                        </div>
+                    </div>
+                    <button id="sidebarCloseBtn"
+                        class="lg:hidden text-gray-400 hover:text-white p-1 text-lg focus:outline-none cursor-pointer">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <nav style="flex:1;">
+                    <div class="nav-group-label">Overview</div>
+                    <ul style="list-style:none;padding:0;margin:0 0 4px;">
+                        <li>
+                            <a href="#dashboard-overview" class="sidebar-link" data-target="dashboard-overview-section">
+                                <span class="nav-icon"><i class="fas fa-gauge-high"></i></span>
+                                Dashboard
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-group-label">Store</div>
+                    <ul style="list-style:none;padding:0;margin:0 0 4px;">
+                        <li>
+                            <a href="#store-management" class="sidebar-link" data-target="store-management-section">
+                                <span class="nav-icon"><i class="fas fa-store"></i></span>
+                                Store Info &amp; QR
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-group-label">Menu</div>
+                    <ul style="list-style:none;padding:0;margin:0;">
+                        <li>
+                            <a href="#category-management" class="sidebar-link"
+                                data-target="category-management-section">
+                                <span class="nav-icon"><i class="fas fa-folder-open"></i></span>
+                                Categories
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#add-products" class="sidebar-link" data-target="add-products-section">
+                                <span class="nav-icon"><i class="fas fa-circle-plus"></i></span>
+                                Add Products
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#your-products" class="sidebar-link" data-target="your-products-section">
+                                <span class="nav-icon"><i class="fas fa-list"></i></span>
+                                Your Products
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <button id="logoutBtn" style="margin-top:1rem;">
+                    <span class="nav-icon"><i class="fas fa-right-from-bracket"></i></span>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- ══ MAIN ═══════════════════════════════════════════════ -->
+        <main class="main-area" style="flex:1;overflow-y:auto;">
+
+            <!-- Page header -->
+            <div class="page-header">
+                <h2>Admin Dashboard</h2>
+                <div class="admin-info">
+                    <img id="mainHeaderStoreLogo" src="" alt="Store Logo"
+                        style="display:none;height:28px;width:28px;object-fit:contain;border-radius:50%;border:1px solid #e5e7eb;padding:1px;background:white;">
+                    <span id="adminName">Loading...</span>
+                </div>
+            </div>
+
+            <!-- ═══ DASHBOARD OVERVIEW ══════════════════════════════ -->
+            <section id="dashboard-overview-section" class="section-card">
+                <h3 class="section-title"><i class="fas fa-gauge-high"></i> Dashboard Overview</h3>
+
+                <!-- Quick Stats Row (Compact, independent) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <!-- Products stat -->
+                    <div class="stat-block" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color:white;">
+                        <div>
+                            <p class="stat-num" id="totalProductsCount">0</p>
+                            <p class="stat-lbl">Total Products</p>
+                        </div>
+                        <i class="fas fa-tags stat-ico"></i>
+                    </div>
+
+                    <!-- Categories stat -->
+                    <div class="stat-block" style="background: linear-gradient(135deg, #16a34a, #15803d); color:white;">
+                        <div>
+                            <p class="stat-num" id="totalCategoriesCount">0</p>
+                            <p class="stat-lbl">Total Categories</p>
+                        </div>
+                        <i class="fas fa-folder-open stat-ico"></i>
+                    </div>
+                </div>
+
+                <!-- Per-category breakdown (Multi-column responsive scroll card) -->
+                <div id="categoryProductCountsContainer">
+                    <h4>
+                        <span style="display:inline-flex;align-items:center;gap:8px;">
+                            <i class="fas fa-layer-group" style="opacity:.85;"></i>
+                            Products per Category
+                        </span>
+                        <span id="categoryCountBadge"
+                            style="font-size:0.75rem;font-weight:500;opacity:0.85;background:rgba(255,255,255,0.15);padding:2px 8px;border-radius:12px;">Category
+                            Breakdown</span>
+                    </h4>
+                    <div class="cat-counts-scroll">
+                        <ul id="categoryProductCountsList">
+                            <li style="opacity:.6;">Loading...</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══ STORE INFO & QR ══════════════════════════════════ -->
+            <section id="store-management-section" class="section-card hidden">
+                <h3 class="section-title"><i class="fas fa-store"></i> Store Information &amp; QR Code</h3>
+
+                <form id="storeForm" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="storeName" class="form-label">Store Name</label>
+                            <input type="text" id="storeName" name="name" required placeholder="Your Store Name"
+                                class="form-input">
+                        </div>
+                        <div>
+                            <label for="storePhone" class="form-label">Phone</label>
+                            <input type="tel" id="storePhone" name="phone" placeholder="+123 456 7890"
+                                class="form-input">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="storeAddress" class="form-label">Address</label>
+                        <input type="text" id="storeAddress" name="address" placeholder="123 Main St, City, Country"
+                            class="form-input">
+                    </div>
+
+                    <div>
+                        <label for="storeDescription" class="form-label">Store Description</label>
+                        <textarea id="storeDescription" name="description" rows="3"
+                            placeholder="A brief description of your store..." class="form-input"></textarea>
+                    </div>
+
+                    <!-- Social links -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="storeFacebook" class="form-label"><i class="fab fa-facebook"
+                                    style="color:#1877f2;"></i> Facebook URL</label>
+                            <input type="url" id="storeFacebook" name="facebookUrl"
+                                placeholder="https://facebook.com/yourstore" class="form-input">
+                        </div>
+                        <div>
+                            <label for="storeTikTok" class="form-label"><i class="fab fa-tiktok"
+                                    style="color:#010101;"></i> TikTok URL</label>
+                            <input type="url" id="storeTikTok" name="tiktokUrl"
+                                placeholder="https://tiktok.com/@yourstore" class="form-input">
+                        </div>
+                        <div>
+                            <label for="storeWebsite" class="form-label"><i class="fas fa-globe"
+                                    style="color:#6b7280;"></i> Website URL</label>
+                            <input type="url" id="storeWebsite" name="websiteUrl" placeholder="https://yourstore.com"
+                                class="form-input">
+                        </div>
+                    </div>
+
+                    <!-- Telegram links -->
+                    <div>
+                        <label class="form-label">Telegram Sales Links <span style="font-weight:400;color:#9ca3af;">(Max
+                                5)</span></label>
+                        <div id="telegramLinksContainer" class="space-y-3"></div>
+                        <button type="button" id="addTelegramLinkBtn" class="btn btn-green"
+                            style="margin-top:10px;font-size:.78rem;padding:7px 14px;">
+                            <i class="fas fa-plus"></i> Add Telegram Link
+                        </button>
+                        <p class="form-hint" style="margin-top:5px;">Add up to 5 Telegram links for different sales
+                            agents (e.g. https://t.me/username).</p>
+                    </div>
+
+                    <!-- Store Logo -->
+                    <div>
+                        <label for="storeLogo" class="form-label">Store Logo <span
+                                style="font-weight:400;color:#9ca3af;">(PNG, JPG)</span></label>
+                        <div class="file-btn-wrap">
+                            <input type="file" id="storeLogo" name="logo" accept="image/*">
+                        </div>
+                        <img id="currentLogo"
+                            style="margin-top:10px;max-height:100px;object-fit:contain;border-radius:8px;border:1px solid #e5e7eb;padding:6px;display:none;"
+                            src="" alt="Current Store Logo">
+                        <div style="margin-top:8px;display:none;" id="removeLogoContainer">
+                            <label
+                                style="display:flex;align-items:center;gap:7px;font-size:.78rem;color:#374151;cursor:pointer;">
+                                <input type="checkbox" id="removeStoreLogo" style="width:14px;height:14px;">
+                                Remove current logo
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Store Banners -->
+                    <div>
+                        <label for="storeBanner" class="form-label">Store Banners <span
+                                style="font-weight:400;color:#9ca3af;">(Max 3, PNG, JPG)</span></label>
+                        <div class="info-tip">
+                            <i class="fas fa-info-circle" style="margin-top:2px;flex-shrink:0;"></i>
+                            <span><strong>How to add banners:</strong> Select multiple at once or add one by one.
+                                Maximum 3 banners allowed.</span>
+                        </div>
+                        <input type="file" id="storeBanner" name="banner" accept="image/*" multiple
+                            class="file-input-plain">
+                        <div id="currentBannersPreview"
+                            class="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+                        <div style="margin-top:8px;display:none;" id="removeBannerContainer">
+                            <label
+                                style="display:flex;align-items:center;gap:7px;font-size:.78rem;color:#374151;cursor:pointer;">
+                                <input type="checkbox" id="removeStoreBanner" style="width:14px;height:14px;">
+                                Remove all current banners
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn btn-blue">
+                            <i class="fas fa-save"></i> Save Store Info
+                        </button>
+                        <p id="storeMessage" class="hidden"></p>
+                    </div>
+                </form>
+
+                <!-- QR Code -->
+                <div class="info-box">
+                    <h4><i class="fas fa-qrcode"></i> Your Store QR Code</h4>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
+                        <div id="qrCodeContainer"
+                            style="padding:14px;background:white;border:1px solid #e5e7eb;border-radius:10px;display:inline-block;">
+                            <p style="color:#9ca3af;font-size:.78rem;">Generate QR code after saving store info.</p>
+                        </div>
+                        <button id="downloadQrBtn" class="btn btn-purple" style="display:none;">
+                            <i class="fas fa-download"></i> Download QR Code
+                        </button>
+                    </div>
+                    <p style="font-size:.78rem;color:#6b7280;margin-top:10px;">Share this QR code with your customers to
+                        display your menu.</p>
+                </div>
+
+                <!-- Menu Link -->
+                <div class="info-box">
+                    <h4><i class="fas fa-link"></i> Direct Menu Link</h4>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                        <input type="text" id="publicMenuLink" readonly
+                            value="Link will appear here after saving store info."
+                            style="flex:1;min-width:200px;padding:9px 12px;border:1.5px solid #d1d5db;border-radius:9px;background:#f9fafb;color:#6b7280;font-size:.82rem;cursor:copy;font-family:inherit;">
+                        <button id="copyMenuLinkBtn" class="btn btn-indigo" style="display:none;">
+                            <i class="fas fa-copy"></i> Copy Link
+                        </button>
+                    </div>
+                    <p id="copyMessage" class="hidden"></p>
+                </div>
+            </section>
+
+            <!-- ═══ CATEGORIES ═══════════════════════════════════════ -->
+            <section id="category-management-section" class="section-card hidden">
+                <h3 class="section-title"><i class="fas fa-folder-open"></i> Manage Categories</h3>
+
+                <form id="categoryForm"
+                    style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.25rem;align-items:flex-start;">
+                    <input type="text" id="categoryName" placeholder="New category name..." required class="form-input"
+                        style="flex:1;min-width:180px;">
+                    <button type="submit" class="btn btn-green">
+                        <i class="fas fa-plus"></i> Add Category
+                    </button>
+                    <p id="categoryMessage" class="hidden" style="flex-basis:100%;"></p>
+                </form>
+
+                <!-- Search Categories -->
+                <div class="mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                    <div class="search-wrap flex-1">
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" id="categorySearchInput" placeholder="Search categories..."
+                            class="form-input">
+                    </div>
+                </div>
+
+                <div class="tbl-wrap">
+                    <table class="admin-tbl">
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryList">
+                            <tr>
+                                <td colspan="2" style="text-align:center;color:#9ca3af;padding:1.5rem;">No categories
+                                    added yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="categoryPaginationContainer" style="margin-top:1rem;"></div>
+
+                <!-- Edit Category Modal -->
+                <div id="editCategoryModal" class="modal-overlay hidden">
+                    <div class="modal-content">
+                        <div class="modal-header"><i class="fas fa-edit"></i> Edit Category</div>
+                        <form id="editCategoryForm" class="space-y-4">
+                            <input type="hidden" id="editCategoryId">
+                            <div>
+                                <label for="editCategoryName" class="form-label">Category Name</label>
+                                <input type="text" id="editCategoryName" name="name" required class="form-input">
+                            </div>
+                            <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+                                <button type="button" id="cancelEditCategoryBtn" class="btn btn-gray">Cancel</button>
+                                <button type="submit" class="btn btn-blue"><i class="fas fa-save"></i> Save
+                                    Changes</button>
+                            </div>
+                            <p id="editCategoryMessage" class="hidden text-center"></p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══ ADD PRODUCTS ═════════════════════════════════════ -->
+            <section id="add-products-section" class="section-card hidden">
+                <h3 class="section-title"><i class="fas fa-circle-plus"></i> Add New Product</h3>
+
+                <form id="productForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="productName" class="form-label">Product Name</label>
+                        <input type="text" id="productName" name="title" required placeholder="products"
+                            class="form-input">
+                    </div>
+                    <div>
+                        <label for="productCategory" class="form-label">Category</label>
+                        <select id="productCategory" name="category" required class="form-input">
+                            <option value="">Select a Category</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="productDescription" class="form-label">Description</label>
+                        <textarea id="productDescription" name="description" rows="3"
+                            placeholder="A brief description of the product..." class="form-input"></textarea>
+                    </div>
+                    <div>
+                        <label for="productPrice" class="form-label">Price <span
+                                style="font-weight:400;color:#9ca3af;">(Optional)</span></label>
+                        <input type="text" id="productPrice" name="price" placeholder="e.g., 9.99 or 1XX$"
+                            class="form-input">
+                    </div>
+                    <div>
+                        <label for="productImageUrl" class="form-label">Image URL <span
+                                style="font-weight:400;color:#9ca3af;">(Optional)</span></label>
+                        <input type="url" id="productImageUrl" name="imageUrl"
+                            placeholder="https://example.com/image.jpg" class="form-input">
+                        <p class="form-hint">URL takes precedence over file upload.</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="productImage" class="form-label">Product Image File <span
+                                style="font-weight:400;color:#9ca3af;">(PNG, JPG)</span></label>
+                        <div class="file-btn-wrap">
+                            <input type="file" id="productImage" name="image" accept="image/*">
+                        </div>
+                        <img id="newProductImagePreview" class="mt-3 hidden"
+                            style="max-height:140px;object-fit:contain;border-radius:8px;border:1px solid #e5e7eb;padding:6px;"
+                            src="" alt="Preview">
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="btn btn-green">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                        <p id="productMessage" class="hidden" style="margin-top:8px;"></p>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ═══ YOUR PRODUCTS ════════════════════════════════════ -->
+            <section id="your-products-section" class="section-card hidden">
+                <h3 class="section-title"><i class="fas fa-list"></i> Your Products</h3>
+
+                <!-- Search & Filter -->
+                <div class="flex flex-col sm:flex-row gap-2.5 mb-3">
+                    <div class="search-wrap flex-1 w-full">
+                        <svg class="w-4 h-4" style="color:#9ca3af;" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" id="productSearchInput" placeholder="Search products..." class="form-input">
+                    </div>
+                    <div class="w-full sm:w-48 flex-shrink-0">
+                        <label for="productFilterCategory" class="sr-only">Filter by Category</label>
+                        <select id="productFilterCategory" class="form-input">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tbl-wrap">
+                    <table class="admin-tbl">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price (USD)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productListTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align:center;color:#9ca3af;padding:1.5rem;">No products
+                                    added yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="paginationContainer" style="margin-top:1rem;"></div>
+
+                <!-- Edit Product Modal -->
+                <div id="paginationContainer" class="mt-6"></div>
+
+                <div id="editProductModal" class="modal-overlay hidden">
+                    <div class="modal-content">
+                        <div class="modal-header"><i class="fas fa-edit"></i> Edit Product</div>
+                        <form id="editProductForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="hidden" id="editProductId">
+                            <div>
+                                <label for="editProductName" class="form-label">Product Name</label>
+                                <input type="text" id="editProductName" name="title" required class="form-input">
+                            </div>
+                            <div>
+                                <label for="editProductCategory" class="form-label">Category</label>
+                                <select id="editProductCategory" name="category" required class="form-input"></select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="editProductDescription" class="form-label">Description</label>
+                                <textarea id="editProductDescription" name="description" rows="3"
+                                    class="form-input"></textarea>
+                            </div>
+                            <div>
+                                <label for="editProductPrice" class="form-label">Price <span
+                                        style="font-weight:400;color:#9ca3af;">(Optional)</span></label>
+                                <input type="text" id="editProductPrice" name="price" placeholder="e.g., 9.99 or 1XX$"
+                                    class="form-input">
+                            </div>
+                            <div>
+                                <label for="editProductAvailabilityCheckbox" class="form-label">Availability</label>
+                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:4px;">
+                                    <input type="checkbox" id="editProductAvailabilityCheckbox" name="available"
+                                        style="width:16px;height:16px;accent-color:#2563eb;cursor:pointer;">
+                                    <span style="font-size:.82rem;color:#374151;">Mark as Available</span>
+                                </label>
+                            </div>
+                            <div>
+                                <label for="editProductImageUrl" class="form-label">Image URL <span
+                                        style="font-weight:400;color:#9ca3af;">(Optional)</span></label>
+                                <input type="url" id="editProductImageUrl" name="imageUrl"
+                                    placeholder="https://example.com/image.jpg" class="form-input">
+                                <p class="form-hint">URL takes precedence over file upload.</p>
+                            </div>
+                            <div>
+                                <label for="editProductImage" class="form-label">Change Image File</label>
+                                <div class="file-btn-wrap">
+                                    <input type="file" id="editProductImage" name="image" accept="image/*">
+                                </div>
+                                <img id="currentProductImage"
+                                    style="margin-top:10px;max-height:110px;object-fit:contain;border-radius:8px;border:1px solid #e5e7eb;padding:6px;display:none;"
+                                    src="" alt="Current Product Image">
+                            </div>
+                            <div id="removeProductImageContainer" style="display:none;" class="md:col-span-2">
+                                <label
+                                    style="display:flex;align-items:center;gap:7px;font-size:.78rem;color:#374151;cursor:pointer;">
+                                    <input type="checkbox" id="removeProductImage" style="width:14px;height:14px;">
+                                    Remove current image
+                                </label>
+                            </div>
+                            <div class="md:col-span-2"
+                                style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding-top:6px;">
+                                <button type="button" id="cancelEditProductBtn" class="btn btn-gray">Cancel</button>
+                                <button type="submit" class="btn btn-blue"><i class="fas fa-save"></i> Save
+                                    Changes</button>
+                            </div>
+                            <p id="editProductMessage" class="md:col-span-2 text-center hidden"></p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Product Image Popup Modal -->
+    <div id="productImagePopupModal" class="modal-overlay hidden">
+        <div class="modal-content-wrapper">
+            <button id="closeProductImagePopupBtn"
+                style="position:absolute;top:10px;right:10px;background:#111827;border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:white;z-index:10;">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <img id="popupProductImage" src="" alt="Product Image" class="block w-full h-auto object-contain">
+            <div class="product-popup-info">
+                <h3 id="popupProductTitle"></h3>
+                <p id="popupProductDescriptionDetail"></p>
+                <p id="popupProductPriceDetail" style="font-size:1rem;font-weight:700;color:#111827;margin-top:6px;">
+                </p>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- Custom Confirm/Message Modal -->
-<div id="customMessageModal" class="modal-overlay hidden">
-    <div class="modal-content">
-        <h3 id="customMessageTitle" class="modal-title"></h3>
-        <p id="customMessageBody" class="modal-body"></p>
-        <div id="customMessageButtons" class="modal-buttons"></div>
+    <!-- Custom Confirm/Message Modal -->
+    <div id="customMessageModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 id="customMessageTitle" class="modal-title"></h3>
+            <p id="customMessageBody" class="modal-body"></p>
+            <div id="customMessageButtons" class="modal-buttons"></div>
+        </div>
     </div>
-</div>
 
-<script src="/js/api.js"></script>
-<script src="/js/auth.js"></script>
-<script src="/js/admin.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
-<script src="/js/utils.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+    <script src="/js/utils.js"></script>
 
-<script>
-    // Mobile sidebar toggle fallback
-    (function() {
-        const sidebar = document.getElementById('sidebar');
-        const button  = document.getElementById('mobileMenuButton');
-        const backdrop = document.getElementById('sidebarBackdrop');
-        const closeBtn = document.getElementById('sidebarCloseBtn');
-        if (!sidebar) return;
+    <script>
+        // Mobile sidebar toggle fallback
+        (function () {
+            const sidebar = document.getElementById('sidebar');
+            const button = document.getElementById('mobileMenuButton');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const closeBtn = document.getElementById('sidebarCloseBtn');
+            if (!sidebar) return;
 
-        function closeNav() {
-            sidebar.classList.remove('mobile-open');
-            if (backdrop) backdrop.classList.remove('active');
-            document.body.style.overflow = '';
-        }
+            function closeNav() {
+                sidebar.classList.remove('mobile-open');
+                if (backdrop) backdrop.classList.remove('active');
+                document.body.style.overflow = '';
+            }
 
-        if (backdrop) backdrop.addEventListener('click', closeNav);
-        if (closeBtn) closeBtn.addEventListener('click', closeNav);
-    })();
-</script>
+            if (backdrop) backdrop.addEventListener('click', closeNav);
+            if (closeBtn) closeBtn.addEventListener('click', closeNav);
+        })();
+    </script>
 </body>
 
 </html>

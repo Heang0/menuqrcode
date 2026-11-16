@@ -1,21 +1,22 @@
 // qr-digital-menu-system/frontend/js/admin.js
 const MAX_PRODUCTS_UPDATE_PERCENT = 0.3;
 
-function getOptimizedImageUrl(url) {
-    if (!url) return url;
-    if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
-        return url.replace("/upload/", "/upload/f_auto,q_auto,w_600/")
+// Optimize Cloudinary images – strips any existing transforms, injects the right width
+function getOptimizedImageUrl(url, width) {
+    if (!url || typeof url !== 'string') return url || '';
+    if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
+        const w = width || 600;
+        return url.replace(
+            /\/upload\/(?:(?:[a-z]_[a-zA-Z0-9:.,]+,?)+\/)?/,
+            `/upload/f_auto,q_auto,w_${w}/`
+        );
     }
     return url;
 }
 
-function getThumbnailImageUrl(url) {
-    if (!url) return url;
-    if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
-        return url.replace("/upload/", "/upload/f_auto,q_auto,w_200/");
-    }
-    return url;
-}
+function getLogoImageUrl(url)      { return getOptimizedImageUrl(url, 400); }
+
+function getThumbnailImageUrl(url) { return getOptimizedImageUrl(url, 200); }
 
 function initializeMobileMenu() {
     const mobileMenuButton = document.getElementById('mobileMenuButton');
@@ -432,19 +433,20 @@ function updateStoreLogosAndBrand(store) {
     }
 
     if (store.logo && store.logo.trim() !== '') {
+        const logoSrc = getLogoImageUrl(store.logo);
         if (sidebarStoreLogo) {
-            sidebarStoreLogo.src = store.logo;
+            sidebarStoreLogo.src = logoSrc;
             sidebarStoreLogo.style.display = 'block';
         }
         if (sidebarDefaultIcon) {
             sidebarDefaultIcon.style.display = 'none';
         }
         if (mainHeaderStoreLogo) {
-            mainHeaderStoreLogo.src = store.logo;
+            mainHeaderStoreLogo.src = logoSrc;
             mainHeaderStoreLogo.style.display = 'inline-block';
         }
         if (mobileHeaderStoreLogo) {
-            mobileHeaderStoreLogo.src = store.logo;
+            mobileHeaderStoreLogo.src = logoSrc;
             mobileHeaderStoreLogo.style.display = 'inline-block';
         }
     } else {

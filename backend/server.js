@@ -191,9 +191,16 @@ app.get('/index.html', (req, res) => {
 
 // Serve static assets (CSS, JS, images) with browser caching headers for fast loading
 app.use(express.static(path.join(__dirname, '../frontend'), {
-    maxAge: process.env.NODE_ENV === 'production' ? '7d' : '1h',
+    maxAge: process.env.NODE_ENV === 'production' ? '1d' : 0,
     etag: true,
-    lastModified: true
+    lastModified: true,
+    setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+            res.setHeader('Pragma', 'no-cache');
+            res.setHeader('Expires', '0');
+        }
+    }
 }));
 
 // API Routes
@@ -205,31 +212,37 @@ app.use('/api/products', productRoutes);
 app.use('/api/wallpapers', wallpaperRoutes);
 
 // ---- PAGE ROUTES ----
+const sendHtmlNoCache = (res, filePath) => {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    res.sendFile(filePath);
+};
 
 // Serve specific pages with clean URLs
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/index.html'));
+    sendHtmlNoCache(res, path.join(__dirname, '../frontend/index.html'));
 });
 
 app.get('/login', (req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/login.html'));
+    sendHtmlNoCache(res, path.join(__dirname, '../frontend/login.html'));
 });
 
 app.get('/admin', (req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/admin.html'));
+    sendHtmlNoCache(res, path.join(__dirname, '../frontend/admin.html'));
 });
 
 app.get('/superadmin', (req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/superadmin.html'));
+    sendHtmlNoCache(res, path.join(__dirname, '../frontend/superadmin.html'));
 });
 
 app.get('/menu', (req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/menu.html'));
+    sendHtmlNoCache(res, path.join(__dirname, '../frontend/menu.html'));
 });
 
 // Pretty URL for menu with slug
 app.get('/menu/:slug', (req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/menu.html'));
+    sendHtmlNoCache(res, path.join(__dirname, '../frontend/menu.html'));
 });
 
 // 404 handler for API routes

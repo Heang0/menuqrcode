@@ -1,12 +1,11 @@
 // qr-digital-menu-system/frontend/js/api.js
 
-// Security: Use environment-based API URL
+// Security: Dynamic origin-based API URL (fastest, prevents cross-origin redirects & sleep delays)
 const API_BASE_URL = (() => {
-    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-        return 'http://localhost:5000/api';
-    } else {
-        return 'https://menuqrcode.onrender.com/api';
+    if (typeof window !== 'undefined' && window.location && window.location.origin && window.location.protocol.startsWith('http')) {
+        return `${window.location.origin}/api`;
     }
+    return 'http://localhost:5000/api';
 })();
 
 // Security: Request timeout (8 seconds for better UX)
@@ -463,37 +462,6 @@ function handleFetchError(error, endpoint) {
 async function fetchPublicProducts() {
     return apiRequest('/products/website', 'GET', null, false);
 }
-function debugTokens() {
-    console.log('🔐 Token Debug Info:');
-    console.log('LocalStorage tokens:');
-    console.log('- adminToken:', localStorage.getItem('adminToken') ? 'EXISTS' : 'MISSING');
-    console.log('- superadminToken:', localStorage.getItem('superadminToken') ? 'EXISTS' : 'MISSING');
-    console.log('- token:', localStorage.getItem('token') ? 'EXISTS' : 'MISSING');
-    
-    console.log('Window.getStoredToken results:');
-    if (window.getStoredToken) {
-        console.log('- getStoredToken():', window.getStoredToken() ? 'EXISTS' : 'MISSING');
-        console.log('- getStoredToken("admin"):', window.getStoredToken('admin') ? 'EXISTS' : 'MISSING');
-        console.log('- getStoredToken("superadmin"):', window.getStoredToken('superadmin') ? 'EXISTS' : 'MISSING');
-    } else {
-        console.log('- getStoredToken function: NOT AVAILABLE');
-    }
-    
-    // Test the wallpaper API directly
-    const token = localStorage.getItem('adminToken') || localStorage.getItem('superadminToken') || localStorage.getItem('token');
-    if (token) {
-        console.log('Testing API with token...');
-        fetch('/api/wallpapers', {
-            headers: { 'Authorization': `Bearer ${token}` }
-        })
-        .then(r => r.json())
-        .then(data => console.log('API Response:', data))
-        .catch(err => console.error('API Error:', err));
-    }
-}
-
-// Run the debug
-debugTokens();
 /**
  * Specialized function for superadmin data fetching
  */

@@ -1266,6 +1266,23 @@ body.wallpaper-background {
         <i class="fas fa-chevron-up"></i>
     </button>
 
+    <!-- Early prefetch: start all API calls immediately before DOM is fully parsed -->
+    <script>
+    (function() {
+        try {
+            var parts = window.location.pathname.split('/');
+            var slug = parts[parts.length - 1];
+            if (slug && slug !== 'menu') {
+                var origin = window.location.origin;
+                window.__menuPrefetch = {
+                    store:      fetch(origin + '/api/stores/public/slug/' + slug, { credentials: 'omit' }).then(function(r){ return r.json(); }).catch(function(){ return null; }),
+                    categories: fetch(origin + '/api/categories/store/slug/' + slug, { credentials: 'omit' }).then(function(r){ return r.json(); }).catch(function(){ return null; }),
+                    products:   fetch(origin + '/api/products/public-store/slug/' + slug + '?category=all-items&page=1&limit=20', { credentials: 'omit' }).then(function(r){ return r.json(); }).catch(function(){ return null; })
+                };
+            }
+        } catch(e) {}
+    })();
+    </script>
     <script src="/js/api.js"></script>
     <script src="/js/menu_display.js"></script>
 

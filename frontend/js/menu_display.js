@@ -4,14 +4,24 @@
 const pathParts = window.location.pathname.split("/");
 const slug = pathParts[pathParts.length - 1];
 
-// Optimize Cloudinary images for delivery
-function getOptimizedImageUrl(url) {
-    if (!url) return url;
-    if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
-        return url.replace("/upload/", "/upload/f_auto,q_auto,w_600/");
+// Optimize Cloudinary images – strips any existing transforms, injects the right width
+function getOptimizedImageUrl(url, width) {
+    if (!url || typeof url !== 'string') return url || '';
+    if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
+        const w = width || 400;
+        // Replace any existing transform segment (or none) with ours
+        return url.replace(
+            /\/upload\/(?:(?:[a-z]_[a-zA-Z0-9:.,]+,?)+\/)?/,
+            `/upload/f_auto,q_auto,w_${w}/`
+        );
     }
     return url;
 }
+// Helpers for specific sizes
+function getLogoImageUrl(url)      { return getOptimizedImageUrl(url, 400); }
+function getBannerImageUrl(url)    { return getOptimizedImageUrl(url, 800); }
+function getGridImageUrl(url)      { return getOptimizedImageUrl(url, 400); }
+function getListThumbUrl(url)      { return getOptimizedImageUrl(url, 200); }
 // Simple Khmer text check
 function isKhmerText(text) {
     return /[\u1780-\u17FF]/.test(text);
@@ -344,12 +354,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         bannerUrls.forEach((url, index) => {
             const img = document.createElement('img');
-            const optimizedUrl = getOptimizedImageUrl(getProxiedImageUrl(url));
+            const optimizedUrl = getBannerImageUrl(getProxiedImageUrl(url));
             
             img.src = optimizedUrl;
             img.alt = `Store Banner ${index + 1}`;
             img.classList.add('store-banner-slide');
-            img.loading = 'lazy';
+            // First banner eager, rest lazy
+            if (index === 0) {
+                img.loading = 'eager';
+                img.fetchpriority = 'high';
+            } else {
+                img.loading = 'lazy';
+            }
             img.decoding = 'async';
             
             img.onload = () => {
@@ -779,7 +795,7 @@ function renderLoadMoreButton() {
         card.classList.add('product-card');
 
         const defaultImage = `https://placehold.co/400x400/e2e8f0/64748b?text=No+Image`;
-        const displayImage = getOptimizedImageUrl(getProxiedImageUrl(product.imageUrl || product.image)) || defaultImage;
+        const displayImage = getGridImageUrl(getProxiedImageUrl(product.imageUrl || product.image)) || defaultImage;
 
         const imgContainer = document.createElement('div');
         imgContainer.classList.add('product-image-container');
@@ -838,7 +854,7 @@ function renderLoadMoreButton() {
         listItem.classList.add('product-list-item');
 
         const defaultImage = `https://placehold.co/120x120/e2e8f0/64748b?text=No+Img`;
-        const displayImage = getOptimizedImageUrl(getProxiedImageUrl(product.imageUrl || product.image)) || defaultImage;
+        const displayImage = getListThumbUrl(getProxiedImageUrl(product.imageUrl || product.image)) || defaultImage;
 
         const imgContainer = document.createElement('div');
         imgContainer.classList.add('list-image-container');
@@ -930,7 +946,7 @@ function renderLoadMoreButton() {
         if (!state.currentStoreData || !elements.storeInfoModal) return;
 
         if (state.currentStoreData.logo) {
-            elements.modalStoreLogo.src = getOptimizedImageUrl(getProxiedImageUrl(state.currentStoreData.logo));
+            elements.modalStoreLogo.src = getLogoImageUrl(getProxiedImageUrl(state.currentStoreData.logo));
             elements.modalStoreLogo.style.display = 'block';
         } else {
             elements.modalStoreLogo.src = '';
@@ -1293,12 +1309,23 @@ function renderLoadMoreButton() {
                 }
             }
             
-            // Parallel Concurrent Loading: Fetch Store, Categories, and Products Page 1 simultaneously
-            const [storeData, categoriesData, initialProductsResponse] = await Promise.all([
-                apiRequest(`/stores/public/slug/${slug}`, 'GET', null, false),
-                apiRequest(`/categories/store/slug/${slug}`, 'GET', null, false),
-                apiRequest(`/products/public-store/slug/${slug}?category=all-items&page=1&limit=${state.productsPerPage}`, 'GET', null, false)
-            ]);
+            // Use prefetch data if available (started early in <head>), otherwise fetch in parallel
+            let storeData, categoriesData, initialProductsResponse;
+            if (window.__menuPrefetch) {
+                [storeData, categoriesData, initialProductsResponse] = await Promise.all([
+                    window.__menuPrefetch.store,
+                    window.__menuPrefetch.categories,
+                    window.__menuPrefetch.products
+                ]);
+                window.__menuPrefetch = null; // free memory
+            } else {
+                // Parallel Concurrent Loading: Fetch Store, Categories, and Products Page 1 simultaneously
+                [storeData, categoriesData, initialProductsResponse] = await Promise.all([
+                    apiRequest(`/stores/public/slug/${slug}`, 'GET', null, false),
+                    apiRequest(`/categories/store/slug/${slug}`, 'GET', null, false),
+                    apiRequest(`/products/public-store/slug/${slug}?category=all-items&page=1&limit=${state.productsPerPage}`, 'GET', null, false)
+                ]);
+            }
 
             state.currentStoreData = storeData;
             state.allCategories = Array.isArray(categoriesData) ? categoriesData : [];
@@ -1319,7 +1346,7 @@ function renderLoadMoreButton() {
             }
 
             if (state.currentStoreData.logo) {
-                elements.storeLogoImg.src = getOptimizedImageUrl(getProxiedImageUrl(state.currentStoreData.logo));
+                elements.storeLogoImg.src = getLogoImageUrl(getProxiedImageUrl(state.currentStoreData.logo));
                 elements.storeLogoImg.style.display = 'block';
             }
 

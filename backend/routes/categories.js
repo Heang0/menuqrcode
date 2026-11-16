@@ -489,6 +489,8 @@ router.get('/public-store/:storeId', categoryLimiter, async (req, res) => {
             categoryIdsWithProducts.has(cat._id.toString())
         );
         
+        // Cache public categories for 60s in browser
+        res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=120');
         res.json(activeCategories);
     } catch (error) {
         console.error('Error fetching public store categories:', error);
@@ -534,6 +536,8 @@ router.get('/store/slug/:slug', categoryLimiter, async (req, res) => {
             cat.isActive !== false && categoryIdsWithProducts.has(cat._id.toString())
         );
         
+        // Cache public categories for 60s in browser
+        res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=120');
         res.json(activeCategories);
     } catch (error) {
         console.error('Error fetching store categories by slug:', error);

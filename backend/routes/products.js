@@ -271,6 +271,8 @@ router.get('/public-store/slug/:slug', async (req, res) => {
             Product.countDocuments(filter)
         ]);
 
+        // Cache public product lists for 30s in browser, 60s on CDN
+        res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=60');
         res.json({
             products,
             total,
