@@ -18,11 +18,11 @@ const userRoutes = require('./routes/users');
 const storeRoutes = require('./routes/stores');
 const categoryRoutes = require('./routes/categories');
 const productRoutes = require('./routes/products');
-const wallpaperRoutes = require('./routes/wallpapers'); 
+const wallpaperRoutes = require('./routes/wallpapers');
 // Connect to database
 connectDB();
 
-// Connect to Cloudinary asynchronously
+
 (async () => {
     try {
         await connectCloudinary();
@@ -33,7 +33,7 @@ connectDB();
         if (process.env.NODE_ENV === 'production') {
             console.warn('⚠️  Continuing without Cloudinary in production');
         } else {
-            process.exit(1); 
+            process.exit(1);
         }
     }
 })();
@@ -107,8 +107,8 @@ app.use(helmet({
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com"],
             fontSrc: ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "data:"],
             imgSrc: [
-                "'self'", 
-                "data:", 
+                "'self'",
+                "data:",
                 "https:",
                 "http:",
                 "blob:"
@@ -137,13 +137,13 @@ const corsOptions = {
     origin: function (origin, callback) {
         // Allow requests with no origin (mobile apps, curl, etc)
         if (!origin) return callback(null, true);
-        
+
         const allowedOrigins = [
             'http://localhost:5000',
             'http://localhost:3000',
             'https://menuqrcode.onrender.com',
         ];
-        
+
         if (allowedOrigins.indexOf(origin) !== -1) {
             callback(null, true);
         } else {
